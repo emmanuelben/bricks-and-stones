@@ -13,7 +13,15 @@ try {
     // Sanitize inputs
     $title = trim($_POST['title']);
     $description = trim($_POST['description']);
-    $price = floatval($_POST['price']);
+
+    $rawPrice = str_replace(',', '', $_POST['price']); // Remove commas from "1,000,000"
+    $price = is_numeric($rawPrice) ? floatval($rawPrice) : 0;
+
+    if ($price <= 0) {
+          throw new Exception("Invalid price entered. Please enter a valid number.");
+    }
+
+
     $address = trim($_POST['address']);
     $city = trim($_POST['city']);
     $state = trim($_POST['state']);

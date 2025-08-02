@@ -20,7 +20,7 @@ $galleryStmt->execute([$property_id]);
 $galleryImages = $galleryStmt->fetchAll(PDO::FETCH_COLUMN);
 
 // Use first image or fallback
-$featuredImage = !empty($galleryImages) ? 'cms/' . $galleryImages[0] : 'cms/assets/placeholders.png';
+$featuredImage = !empty($galleryImages) ? 'cms/uploads/' . $galleryImages[0] : 'cms/assets/placeholders.png';
 ?>
 
 <!DOCTYPE html>
@@ -65,8 +65,8 @@ $featuredImage = !empty($galleryImages) ? 'cms/' . $galleryImages[0] : 'cms/asse
           <div class="property-gallery-slider mb-5">
             <?php foreach ($galleryImages as $img): ?>
               <div>
-                <a href="cms/<?= htmlspecialchars($img) ?>" class="glightbox" data-gallery="property">
-                  <img src="cms/<?= htmlspecialchars($img) ?>" class="img-fluid rounded" alt="Gallery Image">
+                <a href="cms/uploads/<?= htmlspecialchars($img) ?>" class="glightbox" data-gallery="property">
+                  <img src="cms/uploads/<?= htmlspecialchars($img) ?>" class="img-fluid rounded" alt="Gallery Image">
                 </a>
               </div>
             <?php endforeach; ?>

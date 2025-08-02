@@ -28,7 +28,9 @@ if (!empty($bedrooms)) {
     $params[':bedrooms'] = $bedrooms;
 }
 
-$whereClause = count($where) ? "WHERE " . implode(' AND ', $where) : '';
+$where[] = "status = 'for sale'";
+$whereClause = "WHERE " . implode(' AND ', $where);
+
 
 // Count total for pagination
 $countStmt = $pdo->prepare("SELECT COUNT(*) FROM properties $whereClause");
@@ -106,7 +108,7 @@ $properties = $stmt->fetchAll();
             $imgStmt = $pdo->prepare("SELECT image_path FROM property_images WHERE property_id = ? LIMIT 1");
             $imgStmt->execute([$property['id']]);
             $firstImage = $imgStmt->fetchColumn();
-            $imagePath = $firstImage ? 'cms/' . $firstImage : 'cms/assets/placeholders.png';
+            $imagePath = $firstImage ? 'cms/uploads/' . $firstImage : 'cms/assets/placeholders.png';
           ?>
           <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4">
             <div class="property-item h-100 shadow-sm border rounded overflow-hidden p-2 bg-white">

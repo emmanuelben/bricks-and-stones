@@ -1,7 +1,7 @@
 <?php
 require_once 'auth.php';
 require_once 'includes/db.php';
-$currentPage = 'external-properties.php';
+$currentPage = 'external_properties.php';
 
 // Pagination setup
 $itemsPerPage = 10;

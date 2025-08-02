@@ -9,26 +9,41 @@ if (!$id || !is_numeric($id)) {
     die("Invalid property ID.");
 }
 
-// Fetch for logging before deletion
-$stmt = $pdo->prepare("SELECT id FROM properties WHERE id = ? AND status = 'pending'");
-$stmt->execute([$id]);
-$property = $stmt->fetch();
+try {
+    // Start transaction
+    $pdo->beginTransaction();
 
-if (!$property) {
-    die("Property not found or already processed.");
-}
+    // Fetch for logging
+    $stmt = $pdo->prepare("SELECT id FROM properties WHERE id = ? AND status = 'pending'");
+    $stmt->execute([$id]);
+    $property = $stmt->fetch();
 
-// Delete the property
-$deleteStmt = $pdo->prepare("DELETE FROM properties WHERE id = ?");
-$deleteStmt->execute([$id]);
+    if (!$property) {
+        throw new Exception("Property not found or already processed.");
+    }
 
-if ($deleteStmt->rowCount()) {
-    // Log rejection
+    // Log rejection (must happen before deletion because of foreign key)
     $logStmt = $pdo->prepare("INSERT INTO rejection_logs (property_id, admin_username, reason) VALUES (?, ?, ?)");
-    $logStmt->execute([$id, $_SESSION['admin_user'] ?? 'unknown', $reason]);
+    $logStmt->execute([
+        $id,
+        $_SESSION['admin_user'] ?? 'unknown',
+        $reason ?? 'No reason provided'
+    ]);
 
-    header("Location: external-properties.php?rejected=1");
+    // Delete the property
+    $deleteStmt = $pdo->prepare("DELETE FROM properties WHERE id = ?");
+    $deleteStmt->execute([$id]);
+
+    // Commit if both succeed
+    $pdo->commit();
+
+    header("Location: external_properties.php?rejected=1");
     exit;
-} else {
-    die("Deletion failed.");
+
+} catch (Exception $e) {
+    // Roll back on error
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+    die("Error rejecting property: " . $e->getMessage());
 }

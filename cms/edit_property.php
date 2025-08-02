@@ -137,17 +137,18 @@ $images = $images->fetchAll();
                                 Delete
                             </a>
                         </div>
+                    
                     <?php endforeach; ?>
                 </div>
             </div>
             <br>
             <div class="mb-6">
-              <a href="dashboard.php" class="inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">
-                  ← Back to Dashboard
-              </a>
-   </div>
+               <a href="dashboard.php" class="inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">
+                   ← Back to Dashboard
+               </a>
+            </div>
+
         <?php endif; ?>
-    </div>
 
 </body>
 </html>
