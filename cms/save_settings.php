@@ -2,14 +2,14 @@
 require_once 'includes/db.php';
 require_once 'auth.php';
 
-// Utility: Save a key-value pair in the `settings` table
+// Save a setting key-value pair
 function save_setting($pdo, $key, $value) {
     $stmt = $pdo->prepare("INSERT INTO settings (`key`, `value`) VALUES (?, ?)
         ON DUPLICATE KEY UPDATE value = VALUES(value)");
     return $stmt->execute([$key, $value]);
 }
 
-// Utility: Fetch a single setting
+// Get a setting
 function get_setting($pdo, $key, $default = '') {
     $stmt = $pdo->prepare("SELECT value FROM settings WHERE `key` = ?");
     $stmt->execute([$key]);
@@ -18,22 +18,21 @@ function get_setting($pdo, $key, $default = '') {
 }
 
 try {
-    // Basic validation
     if (empty($_POST['site_name']) || empty($_POST['admin_email'])) {
         header("Location: settings.php?error=missing");
         exit;
     }
 
     // Gather posted data
-    $siteName   = $_POST['site_name'];
-    $adminEmail = $_POST['admin_email'];
-    $footerText = $_POST['footer_text'] ?? '';
-    $facebook   = $_POST['facebook'] ?? '';
-    $twitter    = $_POST['twitter'] ?? '';
-    $instagram  = $_POST['instagram'] ?? '';
+    $siteName    = $_POST['site_name'];
+    $adminEmail  = $_POST['admin_email'];
+    $footerText  = $_POST['footer_text'] ?? '';
+    $facebook    = $_POST['facebook'] ?? '';
+    $twitter     = $_POST['twitter'] ?? '';
+    $instagram   = $_POST['instagram'] ?? '';
     $maintenance = isset($_POST['maintenance_mode']) ? '1' : '0';
 
-    // Save all settings
+    // Save text settings
     save_setting($pdo, 'site_name', $siteName);
     save_setting($pdo, 'admin_email', $adminEmail);
     save_setting($pdo, 'footer_text', $footerText);
@@ -44,7 +43,7 @@ try {
 
     // ✅ Handle logo upload
     if (!empty($_FILES['site_logo']['name'])) {
-        $uploadDir = __DIR__ . '/uploads/settings/';
+        $uploadDir = __DIR__ . '/uploads/settings/'; // cms/uploads/settings/
         if (!is_dir($uploadDir)) {
             mkdir($uploadDir, 0755, true);
         }
@@ -57,17 +56,18 @@ try {
             exit;
         }
 
-        // Delete existing logo (if any)
+        // Delete old logo if it exists
         $oldLogo = get_setting($pdo, 'site_logo');
         if ($oldLogo && file_exists($uploadDir . $oldLogo)) {
             unlink($uploadDir . $oldLogo);
         }
 
-        // Save new logo
+        // Save new logo with unique name
         $newFileName = 'logo_' . time() . '.' . $ext;
-        $targetPath = $uploadDir . $newFileName;
+        $targetPath  = $uploadDir . $newFileName;
 
         if (move_uploaded_file($_FILES['site_logo']['tmp_name'], $targetPath)) {
+            // 🔹 Store only the filename in DB
             save_setting($pdo, 'site_logo', $newFileName);
         }
     }
