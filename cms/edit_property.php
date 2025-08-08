@@ -30,7 +30,6 @@ $images = $images->fetchAll();
         </div>
 
         <form action="save_property.php?id=<?= $id ?>" method="POST" enctype="multipart/form-data" class="space-y-4">
-
             <label class="block">
                 <span class="text-gray-700 font-medium">Title</span>
                 <input type="text" name="title" value="<?= htmlspecialchars($property['title']) ?>" required class="w-full p-2 border rounded">
@@ -94,7 +93,14 @@ $images = $images->fetchAll();
                 </select>
             </label>
 
-            <!-- ✅ Featured image display and update -->
+            <!-- ✅ Mark as Popular Checkbox -->
+            <label class="block">
+                <input type="checkbox" name="is_popular" value="1" class="mr-2"
+                    <?= $property['is_popular'] ? 'checked' : '' ?>>
+                <span class="text-gray-700 font-medium">Mark as Popular</span>
+            </label>
+
+            <!-- ✅ Featured Image -->
             <div class="block">
                 <span class="text-gray-700 font-medium">Current Featured Image</span>
                 <div class="mb-2">
@@ -111,7 +117,7 @@ $images = $images->fetchAll();
                 </label>
             </div>
 
-            <!-- 📸 Optional additional gallery images -->
+            <!-- ✅ Additional Images -->
             <label class="block">
                 <span class="text-gray-700 font-medium">Upload Additional Images</span>
                 <input type="file" name="images[]" multiple accept="image/*" class="w-full p-2 border rounded">
@@ -123,7 +129,7 @@ $images = $images->fetchAll();
             </button>
         </form>
 
-        <!-- Existing gallery images -->
+        <!-- ✅ Gallery Display -->
         <?php if ($images): ?>
             <div class="mt-8">
                 <h2 class="text-lg font-semibold mb-3 text-gray-700">Gallery Images</h2>
@@ -137,18 +143,17 @@ $images = $images->fetchAll();
                                 Delete
                             </a>
                         </div>
-                    
                     <?php endforeach; ?>
                 </div>
             </div>
+
             <br>
             <div class="mb-6">
-               <a href="dashboard.php" class="inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">
-                   ← Back to Dashboard
-               </a>
+                <a href="dashboard.php" class="inline-block px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition">
+                    ← Back to Dashboard
+                </a>
             </div>
-
         <?php endif; ?>
-
+    </div>
 </body>
 </html>

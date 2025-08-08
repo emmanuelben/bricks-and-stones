@@ -1,8 +1,8 @@
 <?php
 require_once 'cms/includes/db.php';
 
-// Fetch latest 8 properties
-$stmt = $pdo->query("SELECT * FROM properties ORDER BY created_at DESC LIMIT 8");
+// Fetch popular properties
+$stmt = $pdo->query("SELECT * FROM properties WHERE is_popular = 1 AND status = 'for sale' ORDER BY created_at DESC LIMIT 8");
 $properties = $stmt->fetchAll();
 ?>
 
@@ -25,19 +25,23 @@ $properties = $stmt->fetchAll();
       <div class="col-12">
         <div class="property-slider-wrap">
           <div class="property-slider">
-
             <?php foreach ($properties as $property): ?>
               <?php
-                $imageFile = "cms/" . $property['featured_image'];
-                $imagePath = (!empty($property['featured_image']) && file_exists($imageFile))
-                  ? htmlspecialchars($imageFile)
-                  : "cms/assets/placeholders.png";
+                // Get first image
+                $imgStmt = $pdo->prepare("SELECT image_path FROM property_images WHERE property_id = ? LIMIT 1");
+                $imgStmt->execute([$property['id']]);
+                $firstImage = $imgStmt->fetchColumn();
+
+                if ($firstImage) {
+                    $imagePath = (strpos($firstImage, 'uploads/') === 0) ? 'cms/' . $firstImage : 'cms/uploads/' . $firstImage;
+                } else {
+                    $imagePath = 'cms/assets/placeholders.png';
+                }
               ?>
               <div class="property-item">
-                <a href="property-single.php?id=<?= $property['id'] ?>" class="img">
-                  <img src="<?= $imagePath ?>" alt="<?= htmlspecialchars($property['title']) ?>" class="img-fluid" />
+                <a href="single-property.php?id=<?= $property['id'] ?>" class="img">
+                  <img src="<?= htmlspecialchars($imagePath) ?>" alt="<?= htmlspecialchars($property['title']) ?>" class="img-fluid" />
                 </a>
-
                 <div class="property-content">
                   <div class="price mb-2">
                     <span>₦<?= number_format($property['price']) ?></span>
@@ -49,7 +53,6 @@ $properties = $stmt->fetchAll();
                     <span class="city d-block mb-3">
                       <?= htmlspecialchars($property['city']) ?>
                     </span>
-
                     <div class="specs d-flex mb-4">
                       <span class="d-block d-flex align-items-center me-3">
                         <span class="icon-bed me-2"></span>
@@ -60,20 +63,15 @@ $properties = $stmt->fetchAll();
                         <span class="caption"><?= (int)$property['bathrooms'] ?> baths</span>
                       </span>
                     </div>
-
-                    <a href="property-single.php?id=<?= $property['id'] ?>" class="btn btn-primary py-2 px-3">
-                      See details
-                    </a>
+                    <a href="single-property.php?id=<?= $property['id'] ?>" class="btn btn-primary py-2 px-3">See details</a>
                   </div>
                 </div>
               </div>
             <?php endforeach; ?>
-
           </div>
-
-          <div id="property-nav" class="controls" tabindex="0" aria-label="Carousel Navigation">
-            <span class="prev" data-controls="prev" aria-controls="property" tabindex="-1">Prev</span>
-            <span class="next" data-controls="next" aria-controls="property" tabindex="-1">Next</span>
+          <div id="property-nav" class="controls">
+            <span class="prev" data-controls="prev">Prev</span>
+            <span class="next" data-controls="next">Next</span>
           </div>
         </div>
       </div>

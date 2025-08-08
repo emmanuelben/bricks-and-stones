@@ -1,7 +1,7 @@
 <?php
 require_once 'includes/db.php';
 require_once 'includes/helpers.php';
-session_start(); // Make sure session is started
+session_start();
 
 $isEdit = isset($_GET['id']);
 $propertyId = $isEdit ? intval($_GET['id']) : null;
@@ -20,20 +20,21 @@ try {
     $size        = $_POST['size'] ?? 0;
     $status      = $_POST['status'] ?? 'for sale';
 
-    // Define upload path
+    // ✅ NEW: Handle is_popular checkbox
+    $isPopular   = isset($_POST['is_popular']) ? 1 : 0;
+
     $uploadDir = 'uploads/';
     if (!is_dir($uploadDir)) {
         mkdir($uploadDir, 0755, true);
     }
 
-    // ✅ Handle featured image upload (optional)
     $featuredImagePath = null;
     if (!empty($_FILES['featured_image']['name'])) {
         $featuredTmp  = $_FILES['featured_image']['tmp_name'];
         $featuredName = basename($_FILES['featured_image']['name']);
         $extension    = strtolower(pathinfo($featuredName, PATHINFO_EXTENSION));
-
         $allowed = ['jpg', 'jpeg', 'png', 'gif'];
+
         if (in_array($extension, $allowed)) {
             $uniqueName = uniqid('img_', true) . '.' . $extension;
             $targetPath = $uploadDir . $uniqueName;
@@ -44,32 +45,31 @@ try {
         }
     }
 
-    // ✅ Insert or update property
+    // ✅ Insert or Update Property
     if ($isEdit) {
         if ($featuredImagePath) {
-            $stmt = $pdo->prepare("UPDATE properties SET title=?, description=?, price=?, address=?, city=?, state=?, type=?, bedrooms=?, bathrooms=?, size=?, status=?, featured_image=? WHERE id=?");
-            $stmt->execute([$title, $description, $price, $address, $city, $state, $type, $bedrooms, $bathrooms, $size, $status, $featuredImagePath, $propertyId]);
+            $stmt = $pdo->prepare("UPDATE properties SET title=?, description=?, price=?, address=?, city=?, state=?, type=?, bedrooms=?, bathrooms=?, size=?, status=?, featured_image=?, is_popular=? WHERE id=?");
+            $stmt->execute([$title, $description, $price, $address, $city, $state, $type, $bedrooms, $bathrooms, $size, $status, $featuredImagePath, $isPopular, $propertyId]);
         } else {
-            $stmt = $pdo->prepare("UPDATE properties SET title=?, description=?, price=?, address=?, city=?, state=?, type=?, bedrooms=?, bathrooms=?, size=?, status=? WHERE id=?");
-            $stmt->execute([$title, $description, $price, $address, $city, $state, $type, $bedrooms, $bathrooms, $size, $status, $propertyId]);
+            $stmt = $pdo->prepare("UPDATE properties SET title=?, description=?, price=?, address=?, city=?, state=?, type=?, bedrooms=?, bathrooms=?, size=?, status=?, is_popular=? WHERE id=?");
+            $stmt->execute([$title, $description, $price, $address, $city, $state, $type, $bedrooms, $bathrooms, $size, $status, $isPopular, $propertyId]);
         }
 
         log_action($pdo, $_SESSION['user_id'], 'property_updated', "Updated property ID $propertyId: $title");
 
     } else {
-        $stmt = $pdo->prepare("INSERT INTO properties (title, description, price, address, city, state, type, bedrooms, bathrooms, size, status, featured_image) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-        $stmt->execute([$title, $description, $price, $address, $city, $state, $type, $bedrooms, $bathrooms, $size, $status, $featuredImagePath]);
+        $stmt = $pdo->prepare("INSERT INTO properties (title, description, price, address, city, state, type, bedrooms, bathrooms, size, status, featured_image, is_popular) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        $stmt->execute([$title, $description, $price, $address, $city, $state, $type, $bedrooms, $bathrooms, $size, $status, $featuredImagePath, $isPopular]);
         $propertyId = $pdo->lastInsertId();
 
         log_action($pdo, $_SESSION['user_id'], 'property_added', "Added property ID $propertyId: $title");
     }
 
-    // ✅ Handle gallery image uploads
+    // ✅ Gallery Image Upload
     if (!empty($_FILES['images']['name'][0])) {
         foreach ($_FILES['images']['tmp_name'] as $key => $tmpName) {
             $originalName = basename($_FILES['images']['name'][$key]);
             $extension = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
-
             $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
             if (!in_array($extension, $allowedExtensions)) continue;
 

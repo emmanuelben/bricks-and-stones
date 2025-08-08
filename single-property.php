@@ -19,8 +19,13 @@ $galleryStmt = $pdo->prepare("SELECT image_path FROM property_images WHERE prope
 $galleryStmt->execute([$property_id]);
 $galleryImages = $galleryStmt->fetchAll(PDO::FETCH_COLUMN);
 
-// Use first image or fallback
-$featuredImage = !empty($galleryImages) ? 'cms/uploads/' . $galleryImages[0] : 'cms/assets/placeholders.png';
+// Handle featured image
+if (!empty($galleryImages)) {
+    $firstImage = $galleryImages[0];
+    $featuredImage = (strpos($firstImage, 'uploads/') === 0) ? 'cms/' . $firstImage : 'cms/uploads/' . $firstImage;
+} else {
+    $featuredImage = 'cms/assets/placeholders.png';
+}
 ?>
 
 <!DOCTYPE html>
@@ -64,9 +69,12 @@ $featuredImage = !empty($galleryImages) ? 'cms/uploads/' . $galleryImages[0] : '
           <h3 class="h5 mt-5 mb-3">Gallery</h3>
           <div class="property-gallery-slider mb-5">
             <?php foreach ($galleryImages as $img): ?>
+              <?php
+                $imgPath = (strpos($img, 'uploads/') === 0) ? 'cms/' . $img : 'cms/uploads/' . $img;
+              ?>
               <div>
-                <a href="cms/uploads/<?= htmlspecialchars($img) ?>" class="glightbox" data-gallery="property">
-                  <img src="cms/uploads/<?= htmlspecialchars($img) ?>" class="img-fluid rounded" alt="Gallery Image">
+                <a href="<?= htmlspecialchars($imgPath) ?>" class="glightbox" data-gallery="property">
+                  <img src="<?= htmlspecialchars($imgPath) ?>" class="img-fluid rounded" alt="Gallery Image">
                 </a>
               </div>
             <?php endforeach; ?>
@@ -139,4 +147,4 @@ $featuredImage = !empty($galleryImages) ? 'cms/uploads/' . $galleryImages[0] : '
 <!-- Lightbox CSS -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
 </body>
-</html>   
+</html>

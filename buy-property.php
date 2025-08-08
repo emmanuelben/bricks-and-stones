@@ -31,7 +31,6 @@ if (!empty($bedrooms)) {
 $where[] = "status = 'for sale'";
 $whereClause = "WHERE " . implode(' AND ', $where);
 
-
 // Count total for pagination
 $countStmt = $pdo->prepare("SELECT COUNT(*) FROM properties $whereClause");
 $countStmt->execute($params);
@@ -104,11 +103,16 @@ $properties = $stmt->fetchAll();
       <?php if (count($properties) > 0): ?>
         <?php foreach ($properties as $property): ?>
           <?php
-            // Fetch the first image from property_images table
+            // ✅ Fetch the first image from property_images table
             $imgStmt = $pdo->prepare("SELECT image_path FROM property_images WHERE property_id = ? LIMIT 1");
             $imgStmt->execute([$property['id']]);
             $firstImage = $imgStmt->fetchColumn();
-            $imagePath = $firstImage ? 'cms/uploads/' . $firstImage : 'cms/assets/placeholders.png';
+
+            if ($firstImage) {
+                $imagePath = (strpos($firstImage, 'uploads/') === 0) ? 'cms/' . $firstImage : 'cms/uploads/' . $firstImage;
+            } else {
+                $imagePath = 'cms/assets/placeholders.png';
+            }
           ?>
           <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4">
             <div class="property-item h-100 shadow-sm border rounded overflow-hidden p-2 bg-white">
@@ -169,4 +173,4 @@ $properties = $stmt->fetchAll();
 <script src="js/counter.js"></script>
 <script src="js/custom.js"></script>
 </body>
-</html>   
+</html>
