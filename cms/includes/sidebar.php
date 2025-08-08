@@ -50,6 +50,12 @@ $userRole = $_SESSION['user_role'] ?? 'admin'; // Default to 'admin' if not set
      ❌ Rejection Logs
   </a>
 
+  <!-- New Admin Reviews Link -->
+  <a href="admin_reviews.php"
+     class="block px-3 py-2 rounded <?= $currentPage === 'admin_reviews.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?>">
+     ⭐️ Customer Reviews
+  </a>
+
   <a href="settings.php"
      class="block px-3 py-2 rounded <?= $currentPage === 'settings.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?>">
      ⚙️ Settings
