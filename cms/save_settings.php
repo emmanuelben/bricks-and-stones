@@ -32,6 +32,8 @@ try {
     $instagram   = $_POST['instagram'] ?? '';
     $maintenance = isset($_POST['maintenance_mode']) ? '1' : '0';
 
+    $agentPhone  = $_POST['agent_phone'] ?? ''; // NEW
+
     // Save text settings
     save_setting($pdo, 'site_name', $siteName);
     save_setting($pdo, 'admin_email', $adminEmail);
@@ -40,10 +42,11 @@ try {
     save_setting($pdo, 'twitter', $twitter);
     save_setting($pdo, 'instagram', $instagram);
     save_setting($pdo, 'maintenance_mode', $maintenance);
+    save_setting($pdo, 'agent_phone', $agentPhone); // NEW
 
-    // ✅ Handle logo upload
+    // Handle logo upload
     if (!empty($_FILES['site_logo']['name'])) {
-        $uploadDir = __DIR__ . '/uploads/settings/'; // cms/uploads/settings/
+        $uploadDir = __DIR__ . '/uploads/settings/';
         if (!is_dir($uploadDir)) {
             mkdir($uploadDir, 0755, true);
         }
@@ -56,18 +59,16 @@ try {
             exit;
         }
 
-        // Delete old logo if it exists
+        // Delete old logo if exists
         $oldLogo = get_setting($pdo, 'site_logo');
         if ($oldLogo && file_exists($uploadDir . $oldLogo)) {
             unlink($uploadDir . $oldLogo);
         }
 
-        // Save new logo with unique name
         $newFileName = 'logo_' . time() . '.' . $ext;
         $targetPath  = $uploadDir . $newFileName;
 
         if (move_uploaded_file($_FILES['site_logo']['tmp_name'], $targetPath)) {
-            // 🔹 Store only the filename in DB
             save_setting($pdo, 'site_logo', $newFileName);
         }
     }

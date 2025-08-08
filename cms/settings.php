@@ -20,6 +20,7 @@ $twitter = get_setting($pdo, 'twitter', '');
 $instagram = get_setting($pdo, 'instagram', '');
 $maintenanceMode = get_setting($pdo, 'maintenance_mode', '0');
 $logo = get_setting($pdo, 'site_logo', '');
+$agentPhone = get_setting($pdo, 'agent_phone', '+2348012345678'); // NEW
 ?>
 <!DOCTYPE html>
 <html lang="en" class="dark">
@@ -105,6 +106,15 @@ $logo = get_setting($pdo, 'site_logo', '');
                 <input type="email" id="admin_email" name="admin_email" required
                        class="w-full md:flex-1 px-4 py-2 rounded border dark:border-gray-600 bg-gray-50 dark:bg-gray-700"
                        value="<?= htmlspecialchars($adminEmail) ?>">
+            </div>
+
+            <!-- NEW: Agent WhatsApp Number -->
+            <div class="flex flex-col md:flex-row md:items-center gap-4">
+                <label for="agent_phone" class="w-full md:w-1/4 font-medium">Agent WhatsApp Number</label>
+                <input type="text" id="agent_phone" name="agent_phone"
+                       class="w-full md:flex-1 px-4 py-2 rounded border dark:border-gray-600 bg-gray-50 dark:bg-gray-700"
+                       value="<?= htmlspecialchars($agentPhone) ?>"
+                       placeholder="+2348012345678">
             </div>
 
             <div class="flex flex-col md:flex-row md:items-center gap-4">

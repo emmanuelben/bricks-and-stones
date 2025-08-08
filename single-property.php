@@ -26,11 +26,45 @@ if (!empty($galleryImages)) {
 } else {
     $featuredImage = 'cms/assets/placeholders.png';
 }
-?>
 
+// Fetch admin WhatsApp number from settings table
+$whatsappNumber = '';
+$stmt = $pdo->prepare("SELECT value FROM settings WHERE `key` = 'admin_whatsapp'");
+$stmt->execute();
+$whatsappNumber = $stmt->fetchColumn();
+
+// Dynamically get base URL
+$protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? "https://" : "http://";
+$host = $_SERVER['HTTP_HOST'];
+$scriptDir = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/') . '/';
+$siteUrl = $protocol . $host . $scriptDir;
+
+// Full URL to property page
+$propertyUrl = $siteUrl . "single-property.php?id=" . $property_id;
+
+// Build WhatsApp message
+$message = "Hello, I'm interested in this property: '" . $property['title'] . "' located at " . $property['address'] . ", " . $property['city'] . ". Price: ₦" . number_format($property['price']) . ". More details here: " . $propertyUrl;
+$messageEncoded = urlencode($message);
+
+// Clean WhatsApp number & build WhatsApp URL
+$whatsappClean = preg_replace('/\D+/', '', $whatsappNumber);
+$whatsappURL = "https://wa.me/" . $whatsappClean . "?text=" . $messageEncoded;
+?>
 <!DOCTYPE html>
 <html lang="en">
+<head>
 <?php include('inc/sections/inc_header.php') ?>
+
+<!-- Open Graph meta tags for rich preview on WhatsApp -->
+<meta property="og:title" content="<?= htmlspecialchars($property['title']) ?>" />
+<meta property="og:description" content="<?= htmlspecialchars(substr($property['description'], 0, 150)) ?>" />
+<meta property="og:image" content="<?= $siteUrl . $featuredImage ?>" />
+<meta property="og:url" content="<?= $propertyUrl ?>" />
+<meta property="og:type" content="website" />
+
+<!-- Load FontAwesome for WhatsApp icon -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+</head>
 <body>
 
 <?php include('inc/sections/inc_mobile_menu.php') ?>
@@ -96,9 +130,18 @@ if (!empty($galleryImages)) {
           </ul>
         </div>
 
-        <div class="bg-light p-4 rounded">
-          <h3 class="h5 text-black mb-3">Contact Agent</h3>
+        <div class="bg-light p-5 rounded">
+          <h3 class="h5 text-black mb-2">Contact Agent</h3>
           <p>Call us or leave your details to schedule a tour.</p>
+
+          <?php if ($whatsappNumber): ?>
+            <a href="<?= htmlspecialchars($whatsappURL) ?>" target="_blank" class="btn btn-success mb-2" style="background-color:#25D366; border:none;">
+              <i class="fab fa-whatsapp"></i> WhatsApp Agent
+            </a>
+          <?php else: ?>
+            <p><em>WhatsApp contact not available.</em></p>
+          <?php endif; ?>
+
           <a href="contact.php" class="btn btn-primary">Contact</a>
         </div>
       </div>
