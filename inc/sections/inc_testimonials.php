@@ -1,10 +1,19 @@
 <?php
-// Connect to your DB
 // require_once 'path/to/db_connection.php'; 
 // Assuming $pdo is your PDO instance
 
-// Fetch reviews
-$stmt = $pdo->query("SELECT reviewer_name, rating, review_text FROM property_reviews ORDER BY created_at DESC");
+// Fetch reviews with property info
+$stmt = $pdo->query("
+  SELECT 
+    r.reviewer_name, 
+    r.rating, 
+    r.review_text,
+    p.title AS property_title,
+    p.city
+  FROM property_reviews r
+  LEFT JOIN properties p ON r.property_id = p.id
+  ORDER BY r.created_at DESC
+");
 $reviews = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
@@ -31,18 +40,23 @@ $reviews = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <div class="testimonial">
               <div class="rate">
                 <?php 
-                // Display stars according to rating
                 $stars = (int)$review['rating'];
                 for ($i = 1; $i <= 5; $i++) {
-                  if ($i <= $stars) {
-                    echo '<span class="icon-star text-warning"></span>';
-                  } else {
-                    echo '<span class="icon-star-empty text-warning"></span>'; // optional empty star
-                  }
+                  echo $i <= $stars 
+                    ? '<span class="icon-star text-warning"></span>' 
+                    : '<span class="icon-star-empty text-warning"></span>';
                 }
                 ?>
               </div>
-              <h3 class="h5 text-primary mb-4"><?= htmlspecialchars($review['reviewer_name']) ?></h3>
+
+              <h3 class="h5 text-primary mb-1"><?= htmlspecialchars($review['reviewer_name']) ?></h3>
+
+              <?php if (!empty($review['property_title']) && !empty($review['city'])): ?>
+                <p class="mb-3">
+                  <strong><?= htmlspecialchars($review['property_title']) ?>, <?= htmlspecialchars($review['city']) ?> – Nigeria</strong>
+                </p>
+              <?php endif; ?>
+
               <blockquote>
                 <p>&ldquo;<?= nl2br(htmlspecialchars($review['review_text'])) ?>&rdquo;</p>
               </blockquote>

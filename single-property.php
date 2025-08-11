@@ -28,7 +28,6 @@ if (!empty($galleryImages)) {
 }
 
 // Fetch admin WhatsApp number from settings table
-$whatsappNumber = '';
 $stmt = $pdo->prepare("SELECT value FROM settings WHERE `key` = 'admin_whatsapp'");
 $stmt->execute();
 $whatsappNumber = $stmt->fetchColumn();
@@ -55,22 +54,43 @@ $whatsappURL = "https://wa.me/" . $whatsappClean . "?text=" . $messageEncoded;
 <head>
 <?php include('inc/sections/inc_header.php') ?>
 
-<!-- Open Graph meta tags for rich preview on WhatsApp -->
+<!-- Open Graph meta tags -->
 <meta property="og:title" content="<?= htmlspecialchars($property['title']) ?>" />
 <meta property="og:description" content="<?= htmlspecialchars(substr($property['description'], 0, 150)) ?>" />
 <meta property="og:image" content="<?= $siteUrl . $featuredImage ?>" />
 <meta property="og:url" content="<?= $propertyUrl ?>" />
 <meta property="og:type" content="website" />
 
-<!-- Load FontAwesome for WhatsApp icon -->
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+
+<style>
+/* Modern slider dots */
+.tns-nav button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ccc;
+  margin: 4px;
+  border: none;
+  transition: background 0.3s ease;
+}
+.tns-nav .tns-nav-active {
+  background: #007bff;
+}
+
+/* Gallery images rounded & shadow */
+.property-gallery-slider img {
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+</style>
 </head>
 <body>
 
 <?php include('inc/sections/inc_mobile_menu.php') ?>
 <?php include('inc/sections/inc_navbar.php') ?>
 
-<!-- Hero section -->
 <div class="hero page-inner overlay" style="background-image: url('<?= htmlspecialchars($featuredImage) ?>')">
   <div class="container">
     <div class="row justify-content-center align-items-center">
@@ -87,7 +107,6 @@ $whatsappURL = "https://wa.me/" . $whatsappClean . "?text=" . $messageEncoded;
   </div>
 </div>
 
-<!-- Property Content -->
 <div class="section">
   <div class="container">
     <div class="row">
@@ -108,7 +127,7 @@ $whatsappURL = "https://wa.me/" . $whatsappClean . "?text=" . $messageEncoded;
               ?>
               <div>
                 <a href="<?= htmlspecialchars($imgPath) ?>" class="glightbox" data-gallery="property">
-                  <img src="<?= htmlspecialchars($imgPath) ?>" class="img-fluid rounded" alt="Gallery Image">
+                  <img src="<?= htmlspecialchars($imgPath) ?>" class="img-fluid" alt="Gallery Image">
                 </a>
               </div>
             <?php endforeach; ?>
@@ -142,7 +161,7 @@ $whatsappURL = "https://wa.me/" . $whatsappClean . "?text=" . $messageEncoded;
             <p><em>WhatsApp contact not available.</em></p>
           <?php endif; ?>
 
-          <a href="contact.php" class="btn btn-primary">Contact</a>
+          <a href="contact.php?property_id=<?= $property_id ?>" class="btn btn-primary">Contact</a>
         </div>
       </div>
     </div>
@@ -151,13 +170,11 @@ $whatsappURL = "https://wa.me/" . $whatsappClean . "?text=" . $messageEncoded;
 
 <?php include('inc/sections/inc_footer.php') ?>
 
-<!-- Overlays -->
 <div id="overlayer"></div>
 <div class="loader">
   <div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div>
 </div>
 
-<!-- Scripts -->
 <script src="js/bootstrap.bundle.min.js"></script>
 <script src="js/tiny-slider.js"></script>
 <script src="js/aos.js"></script>
@@ -166,17 +183,21 @@ $whatsappURL = "https://wa.me/" . $whatsappClean . "?text=" . $messageEncoded;
 <script src="js/custom.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
 
-<!-- GLightbox & TinySlider Init -->
 <script>
   const slider = tns({
     container: ".property-gallery-slider",
     items: 1,
     slideBy: "page",
     autoplay: true,
+    autoplayButtonOutput: false,
     mouseDrag: true,
-    controls: true,
+    controls: false, // no arrows
     nav: true,
-    gutter: 10,
+    navPosition: "bottom",
+    gutter: 15,
+    animateIn: "fade",
+    animateOut: "fade",
+    speed: 600,
     responsive: {
       640: { items: 1 },
       768: { items: 2 },
@@ -184,10 +205,12 @@ $whatsappURL = "https://wa.me/" . $whatsappClean . "?text=" . $messageEncoded;
     }
   });
 
-  const lightbox = GLightbox({ selector: ".glightbox" });
+  GLightbox({
+    selector: ".glightbox",
+    touchNavigation: true,
+    loop: true,
+    zoomable: true
+  });
 </script>
-
-<!-- Lightbox CSS -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
 </body>
 </html>

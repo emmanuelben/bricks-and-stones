@@ -19,7 +19,6 @@ $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 $properties = $stmt->fetchAll();
 ?>
-
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -60,7 +59,7 @@ $properties = $stmt->fetchAll();
 
     <!-- Properties Table -->
     <div class="bg-white dark:bg-gray-800 shadow-md rounded overflow-x-auto">
-      <table class="min-w-full text-sm text-left">
+      <table class="min-w-full text-sm text-left hidden md:table">
         <thead class="bg-gray-200 dark:bg-gray-700">
           <tr>
             <th class="px-4 py-2">Title</th>
@@ -97,18 +96,40 @@ $properties = $stmt->fetchAll();
         </tbody>
       </table>
 
-      <!-- Pagination -->
-      <?php if ($totalPages > 1): ?>
-        <div class="flex justify-center mt-4 space-x-2">
-          <?php for ($i = 1; $i <= $totalPages; $i++): ?>
-            <a href="?page=<?= $i ?>"
-               class="px-3 py-1 rounded border <?= $i == $page ? 'bg-blue-600 text-white' : 'bg-white dark:bg-gray-700 text-gray-800 dark:text-white' ?>">
-              <?= $i ?>
-            </a>
-          <?php endfor; ?>
-        </div>
-      <?php endif; ?>
+      <!-- Mobile Card View -->
+      <div class="md:hidden p-4 space-y-4">
+        <?php foreach ($properties as $property): ?>
+          <div class="bg-white dark:bg-gray-800 rounded shadow p-4 space-y-2 border border-gray-200 dark:border-gray-700">
+            <div class="font-bold text-lg"><?= htmlspecialchars($property['title']) ?></div>
+            <div><strong>City:</strong> <?= htmlspecialchars($property['city']) ?></div>
+            <div><strong>Price:</strong> ₦<?= number_format($property['price']) ?></div>
+            <div><strong>Seller:</strong> <?= htmlspecialchars($property['name']) ?></div>
+            <div><strong>Contact:</strong><br><?= htmlspecialchars($property['email']) ?><br><?= htmlspecialchars($property['phone']) ?></div>
+            <div class="flex gap-2 mt-2">
+              <a href="view_external_property.php?id=<?= $property['id'] ?>" class="px-3 py-1 bg-blue-600 text-white rounded">Preview</a>
+              <a href="approve_property.php?id=<?= $property['id'] ?>" class="px-3 py-1 bg-green-600 text-white rounded">Approve</a>
+              <a href="reject_property.php?id=<?= $property['id'] ?>" onclick="return confirm('Reject this property?')" class="px-3 py-1 bg-red-600 text-white rounded">Reject</a>
+            </div>
+          </div>
+        <?php endforeach; ?>
+        <?php if (empty($properties)): ?>
+          <div class="text-center py-4 text-gray-600 dark:text-gray-300">No pending properties.</div>
+        <?php endif; ?>
+      </div>
     </div>
+
+    <!-- Pagination -->
+    <?php if ($totalPages > 1): ?>
+      <div class="flex justify-center mt-4 space-x-2">
+        <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+          <a href="?page=<?= $i ?>"
+             class="px-3 py-1 rounded border <?= $i == $page ? 'bg-blue-600 text-white' : 'bg-white dark:bg-gray-700 text-gray-800 dark:text-white' ?>">
+            <?= $i ?>
+          </a>
+        <?php endfor; ?>
+      </div>
+    <?php endif; ?>
+
   </div>
 </div>
 

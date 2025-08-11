@@ -83,7 +83,8 @@ $pageTitle = "Lead Management";
                 <thead class="bg-gray-200 dark:bg-gray-700 text-left">
                     <tr>
                         <th class="p-4 font-medium">Name</th>
-                        <th class="p-4 font-medium">Contact</th>
+                        <th class="p-4 font-medium">Phone</th>
+                        <th class="p-4 font-medium">Email</th>
                         <th class="p-4 font-medium">Property</th>
                         <th class="p-4 font-medium">Message</th>
                         <th class="p-4 font-medium">Status</th>
@@ -96,6 +97,7 @@ $pageTitle = "Lead Management";
                         <tr class="border-t border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700">
                             <td class="p-4"><?= htmlspecialchars($lead['name']) ?></td>
                             <td class="p-4"><?= htmlspecialchars($lead['phone']) ?></td>
+                            <td class="p-4"><?= htmlspecialchars($lead['email']) ?></td>
                             <td class="p-4"><?= htmlspecialchars($lead['property_title'] ?? '—') ?></td>
                             <td class="p-4 max-w-xs truncate" title="<?= htmlspecialchars($lead['message']) ?>">
                                 <?= htmlspecialchars(mb_strimwidth($lead['message'], 0, 50, '…')) ?>
@@ -110,24 +112,16 @@ $pageTitle = "Lead Management";
                             </td>
                             <td class="p-4"><?= date('Y-m-d', strtotime($lead['created_at'])) ?></td>
                             <td class="p-4 space-x-2">
-                             <a href="edit_lead.php?id=<?= $lead['id'] ?>"
-                                class="text-blue-600 dark:text-blue-400 hover:underline">
-                                         Edit
-                             </a>
-    |
-                             <a href="delete_lead.php?id=<?= $lead['id'] ?>"
-                              class="text-red-600 dark:text-red-400 hover:underline"
-                              onclick="return confirm('Delete this lead?');">
-                                   Delete
-                             </a>
+                                <a href="edit_lead.php?id=<?= $lead['id'] ?>" class="text-blue-600 dark:text-blue-400 hover:underline">Edit</a>
+                                |
+                                <a href="delete_lead.php?id=<?= $lead['id'] ?>" class="text-red-600 dark:text-red-400 hover:underline" onclick="return confirm('Delete this lead?');">Delete</a>
                             </td>
-
                         </tr>
                     <?php endforeach; ?>
 
                     <?php if (count($leads) === 0): ?>
                         <tr>
-                            <td colspan="7" class="p-6 text-center text-gray-500 dark:text-gray-400">No leads found.</td>
+                            <td colspan="8" class="p-6 text-center text-gray-500 dark:text-gray-400">No leads found.</td>
                         </tr>
                     <?php endif; ?>
                 </tbody>
@@ -141,6 +135,7 @@ $pageTitle = "Lead Management";
                     <div class="mb-2">
                         <div class="font-semibold text-lg"><?= htmlspecialchars($lead['name']) ?></div>
                         <div class="text-sm text-gray-600 dark:text-gray-400"><?= htmlspecialchars($lead['phone']) ?></div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400"><?= htmlspecialchars($lead['email']) ?></div>
                         <div class="text-sm italic text-blue-700 dark:text-blue-300">
                             <?= htmlspecialchars($lead['property_title'] ?? '—') ?>
                         </div>
@@ -155,17 +150,9 @@ $pageTitle = "Lead Management";
                         Submitted: <?= date('Y-m-d', strtotime($lead['created_at'])) ?>
                     </div>
                     <div class="flex space-x-4 text-sm">
-                      <a href="edit_lead.php?id=<?= $lead['id'] ?>"
-                         class="text-blue-600 dark:text-blue-400 hover:underline">
-                           Edit
-                      </a>
-                     <a href="delete_lead.php?id=<?= $lead['id'] ?>"
-                         class="text-red-600 dark:text-red-400 hover:underline"
-                         onclick="return confirm('Delete this lead?');">
-                          Delete
-                     </a>
+                        <a href="edit_lead.php?id=<?= $lead['id'] ?>" class="text-blue-600 dark:text-blue-400 hover:underline">Edit</a>
+                        <a href="delete_lead.php?id=<?= $lead['id'] ?>" class="text-red-600 dark:text-red-400 hover:underline" onclick="return confirm('Delete this lead?');">Delete</a>
                     </div>
-
                 </div>
             <?php endforeach; ?>
 

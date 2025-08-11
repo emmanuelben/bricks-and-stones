@@ -47,14 +47,23 @@ $typeCounts = $pdo->query("SELECT type, COUNT(*) as count FROM properties GROUP 
 <head>
     <meta charset="UTF-8">
     <title>Dashboard</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @media (max-width: 640px) {
+            .mobile-vertical { flex-direction: column; }
+            .mobile-full { width: 100% !important; }
+            .mobile-text-sm { font-size: 0.875rem; }
+            .mobile-chart { height: 160px !important; }
+            .mobile-compact { padding: 0.25rem; margin: 0.25rem; }
+            .mobile-hide-status { display: none; }
+        }
+    </style>
 </head>
 <body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white">
 
 <div class="flex min-h-screen">
-
     <!-- Desktop Sidebar -->
     <aside class="hidden md:flex md:flex-col w-64 bg-white dark:bg-gray-800 p-6 shadow-md fixed h-full z-30">
         <?php include 'includes/sidebar.php'; ?>
@@ -63,113 +72,120 @@ $typeCounts = $pdo->query("SELECT type, COUNT(*) as count FROM properties GROUP 
     <!-- Mobile Sidebar -->
     <div id="mobileSidebarWrapper" class="md:hidden fixed inset-0 z-50 hidden">
         <div class="absolute inset-0 bg-black bg-opacity-50" onclick="toggleSidebar()"></div>
-        <aside id="mobileSidebar" class="fixed left-0 top-0 w-64 bg-white dark:bg-gray-800 h-full p-6 shadow-md transform transition-transform duration-300 -translate-x-full z-50">
+        <aside id="mobileSidebar" class="fixed left-0 top-0 w-64 bg-white dark:bg-gray-800 h-full p-6 shadow-md transform transition-transform duration-300 -translate-x-full z-50 overflow-y-auto">
             <button onclick="toggleSidebar()" class="mb-4 text-red-500 font-bold text-lg">× Close</button>
             <?php include 'includes/sidebar.php'; ?>
         </aside>
     </div>
 
     <!-- Main Content -->
-    <div class="flex-1 flex flex-col ml-0 md:ml-64 p-4 md:p-6">
+    <div class="flex-1 flex flex-col ml-0 md:ml-64 p-2">
 
         <!-- Mobile Header -->
-        <div class="md:hidden flex items-center justify-between mb-4">
-            <button onclick="toggleSidebar()" class="text-2xl">☰</button>
-            <h1 class="text-xl font-bold">Dashboard</h1>
+        <div class="md:hidden flex items-center justify-between p-2 bg-white dark:bg-gray-800 rounded mb-2">
+            <button onclick="toggleSidebar()" class="text-xl">☰</button>
+            <h1 class="text-lg font-bold">Dashboard</h1>
+            <a href="logout.php" class="text-red-500 text-sm">Logout</a>
         </div>
 
-        <!-- Header Controls -->
-        <div class="flex justify-between items-center mb-4">
-            <h1 class="text-2xl md:text-3xl font-bold">📊 Dashboard</h1>
-            <div class="hidden md:flex space-x-2">
-                <a href="add_property.php" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">+ Add Property</a>
-                <a href="logout.php" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded">Logout</a>
+        <!-- Charts Section -->
+        <div class="flex flex-col gap-3 mb-3">
+            <!-- Status Chart -->
+            <div class="bg-white dark:bg-gray-800 rounded p-3 shadow">
+                <h2 class="font-semibold mb-1 text-sm md:text-base">Properties by Status</h2>
+                <div class="mobile-chart" style="height: 200px;">
+                    <canvas id="statusChart"></canvas>
+                </div>
             </div>
-        </div>
-
-        <!-- Dashboard Analytics -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-            <div class="bg-white dark:bg-gray-800 p-4 rounded shadow">
-                <h2 class="text-lg font-semibold mb-2">Properties by Status</h2>
-                <canvas id="statusChart" height="200"></canvas>
-            </div>
-            <div class="bg-white dark:bg-gray-800 p-4 rounded shadow">
-                <h2 class="text-lg font-semibold mb-2">Properties by Type</h2>
-                <canvas id="typeChart" height="200"></canvas>
+            
+            <!-- Type Chart -->
+            <div class="bg-white dark:bg-gray-800 rounded p-3 shadow">
+                <h2 class="font-semibold mb-1 text-sm md:text-base">Properties by Type</h2>
+                <div class="mobile-chart" style="height: 200px;">
+                    <canvas id="typeChart"></canvas>
+                </div>
             </div>
         </div>
 
         <!-- Filter Form -->
-        <form method="GET" class="grid grid-cols-1 md:grid-cols-5 gap-4 bg-white dark:bg-gray-800 p-4 rounded shadow mb-6">
-            <input type="text" name="search" placeholder="Search by Title/City"
-                   class="p-2 border rounded col-span-1 md:col-span-2 text-black dark:text-white bg-white dark:bg-gray-700"
-                   value="<?= htmlspecialchars($search) ?>">
-
-            <select name="status" class="p-2 border rounded bg-white dark:bg-gray-700 text-black dark:text-white">
-                <option value="">All Status</option>
-                <option value="for sale" <?= $status === 'for sale' ? 'selected' : '' ?>>For Sale</option>
-                <option value="sold" <?= $status === 'sold' ? 'selected' : '' ?>>Sold</option>
-                <option value="pending" <?= $status === 'pending' ? 'selected' : '' ?>>Pending</option>
-            </select>
-
-            <select name="type" class="p-2 border rounded bg-white dark:bg-gray-700 text-black dark:text-white">
-                <option value="">All Types</option>
-                <option value="apartment" <?= $type === 'apartment' ? 'selected' : '' ?>>Apartment</option>
-                <option value="duplex" <?= $type === 'duplex' ? 'selected' : '' ?>>Duplex</option>
-                <option value="bungalow" <?= $type === 'bungalow' ? 'selected' : '' ?>>Bungalow</option>
-            </select>
-
-            <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">Filter</button>
+        <form method="GET" class="bg-white dark:bg-gray-800 rounded p-3 shadow mb-3">
+            <div class="space-y-2">
+                <input type="text" name="search" placeholder="Search by Title/City"
+                       class="w-full p-2 border rounded text-sm"
+                       value="<?= htmlspecialchars($search) ?>">
+                
+                <select name="status" class="w-full p-2 border rounded text-sm">
+                    <option value="">All Status</option>
+                    <option value="for sale" <?= $status === 'for sale' ? 'selected' : '' ?>>For Sale</option>
+                    <option value="sold" <?= $status === 'sold' ? 'selected' : '' ?>>Sold</option>
+                    <option value="pending" <?= $status === 'pending' ? 'selected' : '' ?>>Pending</option>
+                </select>
+                
+                <select name="type" class="w-full p-2 border rounded text-sm">
+                    <option value="">All Types</option>
+                    <option value="apartment" <?= $type === 'apartment' ? 'selected' : '' ?>>Apartment</option>
+                    <option value="duplex" <?= $type === 'duplex' ? 'selected' : '' ?>>Duplex</option>
+                    <option value="bungalow" <?= $type === 'bungalow' ? 'selected' : '' ?>>Bungalow</option>
+                </select>
+                
+                <button type="submit" class="w-full bg-green-600 text-white p-2 rounded text-sm">
+                    Filter
+                </button>
+            </div>
         </form>
 
         <!-- Properties Table -->
-        <div class="bg-white dark:bg-gray-800 shadow-md rounded overflow-x-auto">
-            <table class="min-w-full text-sm text-left">
-                <thead class="bg-gray-200 dark:bg-gray-700">
-                    <tr>
-                        <th class="px-4 py-2">Title</th>
-                        <th class="px-4 py-2">City</th>
-                        <th class="px-4 py-2">Price</th>
-                        <th class="px-4 py-2">Status</th>
-                        <th class="px-4 py-2">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($properties as $property): ?>
-                        <tr class="border-t border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700">
-                            <td class="px-4 py-2 font-medium"><?= htmlspecialchars($property['title']) ?></td>
-                            <td class="px-4 py-2"><?= htmlspecialchars($property['city']) ?></td>
-                            <td class="px-4 py-2 font-semibold text-green-700 dark:text-green-400">₦<?= number_format($property['price']) ?></td>
-                            <td class="px-4 py-2 capitalize"><?= htmlspecialchars($property['status']) ?></td>
-                            <td class="px-4 py-2 space-x-2">
-                                <a href="edit_property.php?id=<?= $property['id'] ?>" class="text-blue-600 hover:underline">Edit</a>
-                                <a href="delete_property.php?id=<?= $property['id'] ?>" onclick="return confirm('Are you sure?')" class="text-red-600 hover:underline">Delete</a>
+        <div class="bg-white dark:bg-gray-800 rounded shadow overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-xs md:text-sm">
+                    <thead class="bg-gray-200 dark:bg-gray-700">
+                        <tr>
+                            <th class="p-2 text-left">Title</th>
+                            <th class="p-2 text-left">Price</th>
+                            <th class="p-2 text-left mobile-hide-status">Status</th>
+                            <th class="p-2 text-left">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($properties as $property): ?>
+                        <tr class="border-t border-gray-200 dark:border-gray-700">
+                            <td class="p-2">
+                                <div class="font-medium"><?= htmlspecialchars($property['title']) ?></div>
+                                <div class="text-gray-500 text-xs"><?= htmlspecialchars($property['city']) ?></div>
+                            </td>
+                            <td class="p-2 font-semibold text-green-700 dark:text-green-400">
+                                ₦<?= number_format($property['price']) ?>
+                            </td>
+                            <td class="p-2 capitalize mobile-hide-status">
+                                <?= htmlspecialchars($property['status']) ?>
+                            </td>
+                            <td class="p-2 space-x-1">
+                                <a href="edit_property.php?id=<?= $property['id'] ?>" class="text-blue-500 text-xs">Edit</a>
+                                <a href="delete_property.php?id=<?= $property['id'] ?>" 
+                                   onclick="return confirm('Are you sure?')" 
+                                   class="text-red-500 text-xs">Del</a>
                             </td>
                         </tr>
-                    <?php endforeach; ?>
-                    <?php if (empty($properties)): ?>
-                        <tr>
-                            <td colspan="5" class="text-center py-4 text-gray-600 dark:text-gray-300">No properties found.</td>
-                        </tr>
-                    <?php endif; ?>
-                </tbody>
-            </table>
-
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Pagination -->
             <?php if ($totalPages > 1): ?>
-                <div class="flex justify-center mt-4 space-x-2">
-                    <?php for ($i = 1; $i <= $totalPages; $i++): ?>
-                        <a href="?<?= http_build_query(array_merge($_GET, ['page' => $i])) ?>"
-                           class="px-3 py-1 rounded border <?= $i == $page ? 'bg-blue-600 text-white' : 'bg-white dark:bg-gray-700 text-gray-800 dark:text-white' ?>">
-                            <?= $i ?>
-                        </a>
-                    <?php endfor; ?>
-                </div>
+            <div class="flex justify-center p-2 space-x-1">
+                <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+                <a href="?<?= http_build_query(array_merge($_GET, ['page' => $i])) ?>"
+                   class="px-2 py-1 rounded text-xs <?= $i == $page ? 'bg-blue-500 text-white' : 'bg-gray-100 dark:bg-gray-700' ?>">
+                    <?= $i ?>
+                </a>
+                <?php endfor; ?>
+            </div>
             <?php endif; ?>
         </div>
     </div>
 </div>
 
-<!-- Sidebar Toggle Script -->
 <script>
     function toggleSidebar() {
         const wrapper = document.getElementById('mobileSidebarWrapper');
@@ -185,16 +201,7 @@ $typeCounts = $pdo->query("SELECT type, COUNT(*) as count FROM properties GROUP 
         }
     }
 
-    function toggleDark() {
-        document.documentElement.classList.toggle('dark');
-        localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
-    }
-
-    if (localStorage.getItem('theme') === 'dark') {
-        document.documentElement.classList.add('dark');
-    }
-
-    // Chart.js rendering
+    // Initialize charts
     const statusData = <?= json_encode($statusCounts) ?>;
     const typeData = <?= json_encode($typeCounts) ?>;
 
@@ -210,6 +217,7 @@ $typeCounts = $pdo->query("SELECT type, COUNT(*) as count FROM properties GROUP 
         },
         options: {
             responsive: true,
+            maintainAspectRatio: false,
             plugins: { legend: { display: false } }
         }
     });
@@ -225,10 +233,10 @@ $typeCounts = $pdo->query("SELECT type, COUNT(*) as count FROM properties GROUP 
             }]
         },
         options: {
-            responsive: true
+            responsive: true,
+            maintainAspectRatio: false
         }
     });
 </script>
-
 </body>
-</html>  
+</html>

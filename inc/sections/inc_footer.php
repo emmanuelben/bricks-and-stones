@@ -4,7 +4,7 @@
           <div class="col-lg-4">
             <div class="widget">
               <h3>Contact</h3>
-              <address>43 Raymouth Rd. Baltemoer, London 3910</address>
+              <address>260b, Ikorodu Crescent, Ikoyi, Lagos.</address>
               <ul class="list-unstyled links">
                 <li><a href="tel://11234567890">+1(123)-456-7890</a></li>
                 <li><a href="tel://11234567890">+1(123)-456-7890</a></li>
@@ -20,8 +20,8 @@
             <div class="widget">
               <h3>Sources</h3>
               <ul class="list-unstyled float-start links">
-                <li><a href="#">About us</a></li>
-                <li><a href="#">Services</a></li>
+                <li><a href="about.php">About us</a></li>
+                <li><a href="services.php">Services</a></li>
                 <li><a href="#">Vision</a></li>
                 <li><a href="#">Mission</a></li>
                 <li><a href="#">Terms</a></li>
@@ -44,8 +44,8 @@
               <h3>Links</h3>
               <ul class="list-unstyled links">
                 <li><a href="#">Our Vision</a></li>
-                <li><a href="#">About us</a></li>
-                <li><a href="#">Contact us</a></li>
+                <li><a href="about.php">About us</a></li>
+                <li><a href="contact.php">Contact us</a></li>
               </ul>
 
               <ul class="list-unstyled social">
