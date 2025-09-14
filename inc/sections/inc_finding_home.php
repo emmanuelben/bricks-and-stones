@@ -25,9 +25,9 @@
             <span class="icon-briefcase"></span>
           </span>
           <div class="feature-text">
-            <h3 class="heading">Value Completed & In Progress: $200M+</h3>
+            <h3 class="heading">Value Completed & In Progress: N2Billion+</h3>
             <p class="text-black-50">
-              A diversified portfolio exceeding $200 million in completed and active developments.
+              A diversified portfolio exceeding 2 Billion Naira in completed and active developments.
             </p>
           </div>
         </div>
@@ -35,12 +35,25 @@
         <!-- Units Delivered -->
         <div class="d-flex feature-h">
           <span class="wrap-icon me-3">
+            <span class="icon-key"></span>
+          </span>
+          <div class="feature-text">
+            <h3 class="heading">Units Delivered & In Progress: 50+</h3>
+            <p class="text-black-50">
+              Successfully delivering over 50 high-quality residential and commercial units.
+            </p>
+          </div>
+        </div>
+
+        <!-- Units Leased -->
+        <div class="d-flex feature-h">
+          <span class="wrap-icon me-3">
             <span class="icon-home2"></span>
           </span>
           <div class="feature-text">
-            <h3 class="heading">Units Delivered & In Progress: 200+</h3>
+            <h3 class="heading">Units Leased & In Progress: 30+</h3>
             <p class="text-black-50">
-              Successfully delivering over 200 high-quality residential and commercial units.
+              Over 30 residential and commercial properties expertly leased.
             </p>
           </div>
         </div>
@@ -51,9 +64,9 @@
             <span class="icon-person"></span>
           </span>
           <div class="feature-text">
-            <h3 class="heading">Investors: 100+</h3>
+            <h3 class="heading">Investors: 20+</h3>
             <p class="text-black-50">
-              Backed by a robust network of more than 100 committed investors.
+              Backed by a robust network of more than 20 committed investors.
             </p>
           </div>
         </div>
@@ -77,19 +90,19 @@
     <div class="row section-counter mt-5">
       <div class="col-6 col-sm-6 col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
         <div class="counter-wrap mb-5 mb-lg-0">
-          <span class="number"><span class="countup text-primary">200</span>+</span>
+          <span class="number"><span class="countup text-primary">50</span>+</span>
           <span class="caption text-black-50">Units Delivered & In Progress</span>
         </div>
       </div>
-      <div class="col-6 col-sm-6 col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+      <div class="col-8 col-sm-8 col-md-8 col-lg-3" data-aos="fade-up" data-aos-delay="400">
         <div class="counter-wrap mb-5 mb-lg-0">
-          <span class="number"><span class="countup text-primary">$200</span>M+</span>
+          <span class="number"><span class="countup text-primary">2000000000</span></span>
           <span class="caption text-black-50">Portfolio Value</span>
         </div>
       </div>
       <div class="col-6 col-sm-6 col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="500">
         <div class="counter-wrap mb-5 mb-lg-0">
-          <span class="number"><span class="countup text-primary">100</span>+</span>
+          <span class="number"><span class="countup text-primary">20</span>+</span>
           <span class="caption text-black-50">Investors</span>
         </div>
       </div>

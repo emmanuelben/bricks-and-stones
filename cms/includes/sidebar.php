@@ -1,77 +1,137 @@
 <?php
+// Start session if not already started
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// Get current page and user role
 $currentPage = basename($_SERVER['PHP_SELF']);
-$userRole = $_SESSION['user_role'] ?? 'admin'; // Default to 'admin' if not set
+$userRole = $_SESSION['user_role'] ?? 'admin';
+$userName = $_SESSION['user_name'] ?? 'Admin';
+
+// Logo path handling with multiple fallbacks
+$logoPath = '';
+if (!empty($siteLogo)) {
+    $logoRelativePath = '/property/cms/uploads/settings/' . ltrim($siteLogo, '/');
+    $logoAbsolutePath = $_SERVER['DOCUMENT_ROOT'] . $logoRelativePath;
+    
+    // Verify file exists and is readable
+    if (@is_readable($logoAbsolutePath)) {
+        $logoPath = $logoRelativePath;
+    }
+}
+
+// Generate user initials fallback
+$userInitial = strtoupper(substr($userName, 0, 1));
+$fallbackColors = ['bg-blue-500', 'bg-green-500', 'bg-purple-500'];
+$fallbackColor = $fallbackColors[ord($userInitial) % count($fallbackColors)];
 ?>
+<!-- Sidebar Container -->
+<div class="h-full flex flex-col">
 
-<h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">CMS Admin</h2>
+    <!-- Header with Logo and User Info -->
+    <div class="flex items-center mb-6 pb-6 border-b border-gray-200 dark:border-gray-700 px-3">
+        <!-- Logo with multiple fallback options -->
+        <div class="w-10 h-10 rounded-full overflow-hidden mr-3 flex-shrink-0 <?= empty($logoPath) ? $fallbackColor : 'bg-gray-100 dark:bg-gray-700' ?>">
+            <?php if (!empty($logoPath)): ?>
+                <img src="<?= htmlspecialchars($logoPath) ?>" 
+                     alt="Company Logo" 
+                     class="w-full h-full object-cover"
+                     onerror="this.replaceWith(getInitialsFallback('<?= $userInitial ?>', '<?= $fallbackColor ?>'))">
+            <?php else: ?>
+                <div class="w-full h-full flex items-center justify-center text-white font-bold">
+                    <?= $userInitial ?>
+                </div>
+            <?php endif; ?>
+        </div>
+        
+        <!-- User Information -->
+        <div class="min-w-0">
+            <h2 class="text-lg font-bold text-gray-900 dark:text-white truncate"><?= htmlspecialchars($userName) ?></h2>
+            <p class="text-xs text-gray-500 dark:text-gray-400 truncate"><?= htmlspecialchars(ucfirst($userRole)) ?></p>
+        </div>
+    </div>
 
-<nav class="space-y-3 text-sm">
-  <a href="dashboard.php"
-     class="block px-3 py-2 rounded <?= $currentPage === 'dashboard.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?>">
-     🏠 Dashboard
-  </a>
+    <!-- Navigation Menu -->
+    <nav class="flex-1 space-y-1 text-sm px-2 overflow-y-auto">
+        <a href="dashboard.php"
+           class="flex items-center px-3 py-2 rounded-lg <?= $currentPage === 'dashboard.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?> transition-colors duration-200">
+           <span class="mr-3">🏠</span> Dashboard
+        </a>
 
-  <a href="properties.php"
-     class="block px-3 py-2 rounded <?= $currentPage === 'properties.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?>">
-     🏢 Properties
-  </a>
+        <a href="properties.php"
+           class="flex items-center px-3 py-2 rounded-lg <?= $currentPage === 'properties.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?> transition-colors duration-200">
+           <span class="mr-3">🏢</span> Properties
+        </a>
 
-  <a href="agents.php"
-     class="block px-3 py-2 rounded <?= $currentPage === 'agents.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?>">
-     👤 Agents
-  </a>
+        <a href="agents.php"
+           class="flex items-center px-3 py-2 rounded-lg <?= $currentPage === 'agents.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?> transition-colors duration-200">
+           <span class="mr-3">👤</span> Agents
+        </a>
 
-  <a href="users.php"
-     class="block px-3 py-2 rounded <?= $currentPage === 'users.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?>">
-     👤 User Management
-  </a>
+        <a href="users.php"
+           class="flex items-center px-3 py-2 rounded-lg <?= $currentPage === 'users.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?> transition-colors duration-200">
+           <span class="mr-3">👥</span> User Management
+        </a>
 
-  <a href="leads.php"
-     class="block px-3 py-2 rounded <?= $currentPage === 'leads.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?>">
-     📨 Leads
-  </a>
+        <a href="leads.php"
+           class="flex items-center px-3 py-2 rounded-lg <?= $currentPage === 'leads.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?> transition-colors duration-200">
+           <span class="mr-3">📨</span> Leads
+        </a>
 
-  <a href="external_properties.php"
-     class="block px-3 py-2 rounded <?= $currentPage === 'external_properties.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?>">
-     🌐 External Properties
-  </a>
+        <a href="external_properties.php"
+           class="flex items-center px-3 py-2 rounded-lg <?= $currentPage === 'external_properties.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?> transition-colors duration-200">
+           <span class="mr-3">🌐</span> External Properties
+        </a>
 
-  <a href="approval_logs.php"
-     class="block px-3 py-2 rounded <?= $currentPage === 'approval_logs.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?>">
-     ✔️ Approval Logs
-  </a>
+        <a href="approval_logs.php"
+           class="flex items-center px-3 py-2 rounded-lg <?= $currentPage === 'approval_logs.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?> transition-colors duration-200">
+           <span class="mr-3">✔️</span> Approval Logs
+        </a>
 
-  <a href="rejection_logs.php"
-     class="block px-3 py-2 rounded <?= $currentPage === 'rejection_logs.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?>">
-     ❌ Rejection Logs
-  </a>
+        <a href="rejection_logs.php"
+           class="flex items-center px-3 py-2 rounded-lg <?= $currentPage === 'rejection_logs.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?> transition-colors duration-200">
+           <span class="mr-3">❌</span> Rejection Logs
+        </a>
 
-  <!-- New Admin Reviews Link -->
-  <a href="admin_reviews.php"
-     class="block px-3 py-2 rounded <?= $currentPage === 'admin_reviews.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?>">
-     ⭐️ Customer Reviews
-  </a>
+        <a href="admin_reviews.php"
+           class="flex items-center px-3 py-2 rounded-lg <?= $currentPage === 'admin_reviews.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?> transition-colors duration-200">
+           <span class="mr-3">⭐️</span> Customer Reviews
+        </a>
 
-  <a href="settings.php"
-     class="block px-3 py-2 rounded <?= $currentPage === 'settings.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?>">
-     ⚙️ Settings
-  </a>
+        <a href="settings.php"
+           class="flex items-center px-3 py-2 rounded-lg <?= $currentPage === 'settings.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?> transition-colors duration-200">
+           <span class="mr-3">⚙️</span> Settings
+        </a>
 
-  <?php if ($userRole === 'admin'): ?>
-    <a href="activity_logs.php"
-       class="block px-3 py-2 rounded <?= $currentPage === 'activity_logs.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?>">
-       🕵️ Activity Logs
-    </a>
-  <?php endif; ?>
+        <?php if ($userRole === 'admin'): ?>
+            <a href="activity_logs.php"
+               class="flex items-center px-3 py-2 rounded-lg <?= $currentPage === 'activity_logs.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?> transition-colors duration-200">
+               <span class="mr-3">🕵️</span> Activity Logs
+            </a>
+        <?php endif; ?>
+    </nav>
 
-  <a href="logout.php" class="block px-3 py-2 bg-red-600 text-white rounded">🚪 Logout</a>
+    <!-- Bottom Actions -->
+    <div class="pt-2 pb-4 px-3 space-y-2 border-t border-gray-200 dark:border-gray-700">
+        <a href="logout.php" 
+           class="flex items-center justify-center px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors duration-200">
+           <span class="mr-2">🚪</span> Logout
+        </a>
+        
+        <button onclick="toggleDark()"
+                class="flex items-center w-full px-3 py-2 bg-gray-300 dark:bg-gray-700 text-black dark:text-white rounded-lg hover:bg-gray-400 dark:hover:bg-gray-600 transition-colors duration-200">
+            <span class="mr-2">🌙</span> Toggle Dark Mode
+        </button>
+    </div>
+</div>
 
-  <button onclick="toggleDark()"
-          class="block w-full text-left px-3 py-2 bg-gray-300 dark:bg-gray-700 text-black dark:text-white rounded">
-    🌙 Toggle Dark
-  </button>
-</nav>
+<script>
+// Fallback function for logo errors
+function getInitialsFallback(initial, colorClass) {
+    const fallback = document.createElement('div');
+    fallback.className = `w-full h-full flex items-center justify-center ${colorClass} text-white font-bold`;
+    fallback.textContent = initial;
+    return fallback;
+}
+</script>

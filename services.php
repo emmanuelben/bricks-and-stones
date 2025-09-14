@@ -34,76 +34,69 @@
       <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
         <div class="box-feature mb-4">
           <span class="flaticon-house mb-4 d-block"></span>
-          <h3 class="text-black mb-3 font-weight-bold">Quality Properties</h3>
+          <h3 class="text-black mb-3 font-weight-bold">Property Sales & Marketing </h3>
           <p class="text-black-50">
-            Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.
+            Marketing and selling premium residential and commercial properties.
           </p>
-          <p><a href="#" class="learn-more">Read more</a></p>
+          <p><a href="our-services.php#property-sales-marketing" class="learn-more">Read more</a></p>
         </div>
       </div>
       <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
         <div class="box-feature mb-4">
           <span class="flaticon-house-2 mb-4 d-block-3"></span>
-          <h3 class="text-black mb-3 font-weight-bold">Top Rated Agent</h3>
-          <p class="text-black-50">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
-          <p><a href="#" class="learn-more">Read more</a></p>
+          <h3 class="text-black mb-3 font-weight-bold"> Property Management</h3>
+          <p class="text-black-50">Comprehensive management services, including rent collection, maintenance, and 
+            tenant relations. </p>
+          <p><a href="our-services.php#property-management" class="learn-more">Read more</a></p>
         </div>
       </div>
       <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="500">
         <div class="box-feature mb-4">
           <span class="flaticon-building mb-4 d-block"></span>
-          <h3 class="text-black mb-3 font-weight-bold">Property for Sale</h3>
-          <p class="text-black-50">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
-          <p><a href="#" class="learn-more">Read more</a></p>
+          <h3 class="text-black mb-3 font-weight-bold">Property Leasing </h3>
+          <p class="text-black-50">Short-term and long-term rental solutions for individuals, families, and corporate clients.</p>
+          <p><a href="our-services.php#property-leasing" class="learn-more">Read more</a></p>
         </div>
       </div>
       <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="600">
         <div class="box-feature mb-4">
           <span class="flaticon-house-3 mb-4 d-block-1"></span>
-          <h3 class="text-black mb-3 font-weight-bold">House for Sale</h3>
-          <p class="text-black-50">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
-          <p><a href="#" class="learn-more">Read more</a></p>
+          <h3 class="text-black mb-3 font-weight-bold"> Real Estate Development Consultancy </h3>
+          <p class="text-black-50">Consult for developers and builders on the Design, construction, and delivery of 
+              high-quality developments tailored to market needs.  </p>
+          <p><a href="our-services.php#development-consultancy" class="learn-more">Read more</a></p>
         </div>
       </div>
 
       <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
         <div class="box-feature mb-4">
           <span class="flaticon-house-4 mb-4 d-block"></span>
-          <h3 class="text-black mb-3 font-weight-bold">Quality Properties</h3>
+          <h3 class="text-black mb-3 font-weight-bold"> Investment Advisory</h3>
           <p class="text-black-50">
-            Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.
+            Guiding clients on profitable real estate investment opportunities.
           </p>
-          <p><a href="#" class="learn-more">Read more</a></p>
+          <p><a href="our-services.php#investment-advisory" class="learn-more">Read more</a></p>
         </div>
       </div>
       <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
         <div class="box-feature mb-4">
           <span class="flaticon-building mb-4 d-block-3"></span>
-          <h3 class="text-black mb-3 font-weight-bold">Top Rated Agent</h3>
+          <h3 class="text-black mb-3 font-weight-bold">Facility Management </h3>
           <p class="text-black-50">
-            Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.
+            Day-to-day running of residential and commercial buildings.
           </p>
-          <p><a href="#" class="learn-more">Read more</a></p>
+          <p><a href="our-services.php#facility-management" class="learn-more">Read more</a></p>
         </div>
       </div>
-      <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="500">
-        <div class="box-feature mb-4">
-          <span class="flaticon-house mb-4 d-block"></span>
-          <h3 class="text-black mb-3 font-weight-bold">Property for Sale</h3>
-          <p class="text-black-50">
-            Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.
-          </p>
-          <p><a href="#" class="learn-more">Read more</a></p>
-        </div>
-      </div>
+      
       <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="600">
         <div class="box-feature mb-4">
           <span class="flaticon-house-1 mb-4 d-block-1"></span>
-          <h3 class="text-black mb-3 font-weight-bold">House for Sale</h3>
+          <h3 class="text-black mb-3 font-weight-bold"> Property Valuation & Consultancy </h3>
           <p class="text-black-50">
-            Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.
+            Accurate property valuation for sales, insurance, mortgage, and investment purposes.
           </p>
-          <p><a href="#" class="learn-more">Read more</a></p>
+          <p><a href="our-services.php#property-valuation" class="learn-more">Read more</a></p>
         </div>
       </div>
     </div>

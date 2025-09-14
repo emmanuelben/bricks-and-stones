@@ -49,37 +49,24 @@
           </div>
           <div class="col-lg-6">
             <p class="text-black-50">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam
-              enim pariatur similique debitis vel nisi qui reprehenderit totam?
-              Quod maiores.
+              At Bricks & Towers Realty, we are more than just a real estate company, we are trusted partners 
+              helping clients find, own, and enjoy exceptional properties. With deep expertise in the Nigerian 
+              real estate market and a passion for delivering value, we specialize in securing, selling, leasing, 
+              and managing residential and commercial properties that meet world-class standards. 
             </p>
             <p class="text-black-50">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni
-              saepe, explicabo nihil. Est, autem error cumque ipsum repellendus
-              veniam sed blanditiis unde ullam maxime veritatis perferendis
-              cupiditate, at non esse!
+              From modern apartments in prime city locations to investment-grade developments and tailored 
+              property management solutions, our mission is to deliver quality, transparency, and service 
+              excellence in every transaction. We believe that real estate is not just about buildings, but about 
+              creating spaces where people live, work, and thrive. Whether you are a first-time homebuyer, a 
+              seasoned investor, or a corporate client, we work tirelessly to make your property journey 
+              seamless, secure, and rewarding. 
             </p>
             <p class="text-black-50">
-              Enim, nisi labore exercitationem facere cupiditate nobis quod
-              autem veritatis quis minima expedita. Cumque odio illo iusto
-              reiciendis, labore impedit omnis, nihil aut atque, facilis
-              necessitatibus asperiores porro qui nam.
+              <b>Our Promise:</b> Verified Properties, Integrity, Your Peace of Mind Guaranteed.
             </p>
           </div>
-          <div class="col-lg-6">
-            <p class="text-black-50">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni
-              saepe, explicabo nihil. Est, autem error cumque ipsum repellendus
-              veniam sed blanditiis unde ullam maxime veritatis perferendis
-              cupiditate, at non esse!
-            </p>
-            <p class="text-black-50">
-              Enim, nisi labore exercitationem facere cupiditate nobis quod
-              autem veritatis quis minima expedita. Cumque odio illo iusto
-              reiciendis, labore impedit omnis, nihil aut atque, facilis
-              necessitatibus asperiores porro qui nam.
-            </p>
-          </div>
+          
         </div>
       </div>
     </div>
@@ -100,8 +87,7 @@
               <div class="feature-text">
                 <h3 class="heading">Quality properties</h3>
                 <p class="text-black-50">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Nostrum iste.
+                  Premier properties, skillfully delivered.
                 </p>
               </div>
             </div>
@@ -113,8 +99,7 @@
               <div class="feature-text">
                 <h3 class="heading">Top rated agents</h3>
                 <p class="text-black-50">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Nostrum iste.
+                  Top-producing agents delivering exceptional results.
                 </p>
               </div>
             </div>
@@ -126,8 +111,7 @@
               <div class="feature-text">
                 <h3 class="heading">Easy and safe</h3>
                 <p class="text-black-50">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Nostrum iste.
+                  Effortless and secure from start to finish.
                 </p>
               </div>
             </div>
@@ -136,57 +120,7 @@
       </div>
     </div>
 
-    <div class="section pt-0">
-      <div class="container">
-        <div class="row justify-content-between mb-5">
-          <div class="col-lg-7 mb-5 mb-lg-0">
-            <div class="img-about dots">
-              <img src="images/hero_bg_2.jpg" alt="Image" class="img-fluid" />
-            </div>
-          </div>
-          <div class="col-lg-4">
-            <div class="d-flex feature-h">
-              <span class="wrap-icon me-3">
-                <span class="icon-home2"></span>
-              </span>
-              <div class="feature-text">
-                <h3 class="heading">Quality properties</h3>
-                <p class="text-black-50">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Nostrum iste.
-                </p>
-              </div>
-            </div>
-
-            <div class="d-flex feature-h">
-              <span class="wrap-icon me-3">
-                <span class="icon-person"></span>
-              </span>
-              <div class="feature-text">
-                <h3 class="heading">Top rated agents</h3>
-                <p class="text-black-50">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Nostrum iste.
-                </p>
-              </div>
-            </div>
-
-            <div class="d-flex feature-h">
-              <span class="wrap-icon me-3">
-                <span class="icon-security"></span>
-              </span>
-              <div class="feature-text">
-                <h3 class="heading">Easy and safe</h3>
-                <p class="text-black-50">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Nostrum iste.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    
     <div class="section">
       <div class="container">
         <div class="row">
