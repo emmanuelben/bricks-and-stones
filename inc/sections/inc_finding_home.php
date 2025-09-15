@@ -77,9 +77,9 @@
             <span class="icon-map"></span>
           </span>
           <div class="feature-text">
-            <h3 class="heading">Square Meters Completed: 87,700 Sqm</h3>
+            <h3 class="heading">Square Meters Completed: 47,800 Sqm</h3>
             <p class="text-black-50">
-              Delivering large-scale developments totaling over 87,700 square meters.
+              Delivering large-scale developments totaling over 47,800 square meters.
             </p>
           </div>
         </div>
@@ -108,7 +108,7 @@
       </div>
       <div class="col-6 col-sm-6 col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="600">
         <div class="counter-wrap mb-5 mb-lg-0">
-          <span class="number"><span class="countup text-primary">87700</span></span>
+          <span class="number"><span class="countup text-primary">47800</span></span>
           <span class="caption text-black-50">Sqm Completed</span>
         </div>
       </div>

@@ -17,15 +17,17 @@ $siteName = get_setting($pdo, 'site_name', 'Property');
 $logoPath = $siteLogo ? '/property/cms/uploads/settings/' . $siteLogo : '';
 ?>
 
-<nav class="site-nav">
+
+
+<nav class="site-nav" id="desktop-navbar">
   <div class="container">
-    <div class="menu-bg-wrap">
+    <div class="">
       <div class="site-navigation">
         
         <!-- Dynamic Logo -->
         <a href="index.php" class="logo m-0 float-start">
           <?php if ($siteLogo): ?>
-            <img src="<?= htmlspecialchars($logoPath) ?>" alt="Logo" style="height: 40px;">
+            <img src="<?= htmlspecialchars($logoPath) ?>" alt="Logo"   style="height: 200px; max-width: 400px; filter: contrast(1.5) saturate(1.3) brightness(1.1);">
           <?php else: ?>
             <?= htmlspecialchars($siteName) ?>
           <?php endif; ?>
@@ -46,7 +48,7 @@ $logoPath = $siteLogo ? '/property/cms/uploads/settings/' . $siteLogo : '';
         </ul>
 
         <!-- Mobile Hamburger -->
-        <a href="#" class="burger light me-auto float-end mt-1 site-menu-toggle js-menu-toggle d-inline-block d-lg-none">
+        <a href="#" class="burger light ms-auto mt-1 site-menu-toggle js-menu-toggle d-inline-block d-lg-none">
           <span></span>
         </a>
 

@@ -88,8 +88,8 @@
             <span class="icon-map"></span>
           </span>
           <div class="feature-text">
-            <h3 class="heading">Sustainable Development</h3>
-            <p class="text-black-50">Creating environmentally responsible developments for future generations.</p>
+            <h3 class="heading">Client Retention</h3>
+            <p class="text-black-50">High return of clients for more properties..</p>
           </div>
         </div>
       </div>

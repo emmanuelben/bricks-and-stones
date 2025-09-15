@@ -10375,3 +10375,28 @@ nav[aria-label="breadcrumb"] li:before {
       .site-footer .social li a:hover {
         background: #00204a;
         color: #fff; }
+/* Counter/Countup Styles */
+.countup {
+  font-weight: 700;
+  font-size: inherit;
+  display: inline-block;
+}
+
+.counter-wrap .number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.counter-wrap .caption {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 768px) {
+  .counter-wrap .number {
+    font-size: 2rem;
+  }
+}
