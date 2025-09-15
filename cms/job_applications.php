@@ -188,4 +188,8 @@ function closeModal() {
 }
 </script>
 </body>
+</html>classList.add('hidden');
+}
+</script>
+</body>
 </html>
