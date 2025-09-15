@@ -79,6 +79,11 @@ $fallbackColor = $fallbackColors[ord($userInitial) % count($fallbackColors)];
            <span class="mr-3">📨</span> Leads
         </a>
 
+        <a href="job_applications.php"
+           class="flex items-center px-3 py-2 rounded-lg <?= $currentPage === 'job_applications.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?> transition-colors duration-200">
+           <span class="mr-3">💼</span> Job Applications
+        </a>
+
         <a href="external_properties.php"
            class="flex items-center px-3 py-2 rounded-lg <?= $currentPage === 'external_properties.php' ? 'bg-blue-600 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-700' ?> transition-colors duration-200">
            <span class="mr-3">🌐</span> External Properties

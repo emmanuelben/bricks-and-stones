@@ -1,4 +1,29 @@
-<?php require_once 'cms/includes/db.php'; ?>
+<?php 
+require_once 'cms/includes/db.php';
+
+$success = false;
+$error = '';
+
+if ($_POST) {
+    $name = $_POST['name'] ?? '';
+    $email = $_POST['email'] ?? '';
+    $phone = $_POST['phone'] ?? '';
+    $position = $_POST['position'] ?? '';
+    $message = $_POST['message'] ?? '';
+    
+    if ($name && $email && $phone && $position && $message) {
+        try {
+            $stmt = $pdo->prepare("INSERT INTO job_applications (name, email, phone, position, message, created_at) VALUES (?, ?, ?, ?, ?, NOW())");
+            $stmt->execute([$name, $email, $phone, $position, $message]);
+            $success = true;
+        } catch (Exception $e) {
+            $error = 'Error submitting application. Please try again.';
+        }
+    } else {
+        $error = 'Please fill in all required fields.';
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <?php include('inc/sections/inc_header.php') ?>
@@ -116,28 +141,41 @@
     <div class="row justify-content-center">
       <div class="col-lg-8">
         <h3 class="text-primary mb-4 text-center" data-aos="fade-up">Apply for a Position</h3>
-        <form class="form-contact-agent" data-aos="fade-up" data-aos-delay="200">
+        
+        <?php if ($success): ?>
+        <div class="alert alert-success" data-aos="fade-up">
+          <strong>Success!</strong> Your application has been submitted successfully. We will contact you soon.
+        </div>
+        <?php endif; ?>
+        
+        <?php if ($error): ?>
+        <div class="alert alert-danger" data-aos="fade-up">
+          <strong>Error!</strong> <?= htmlspecialchars($error) ?>
+        </div>
+        <?php endif; ?>
+        
+        <form method="POST" class="form-contact-agent" data-aos="fade-up" data-aos-delay="200">
           <div class="row">
             <div class="col-md-6 mb-3">
-              <input type="text" class="form-control" placeholder="Full Name" required>
+              <input type="text" name="name" class="form-control" placeholder="Full Name" value="<?= htmlspecialchars($_POST['name'] ?? '') ?>" required>
             </div>
             <div class="col-md-6 mb-3">
-              <input type="email" class="form-control" placeholder="Email Address" required>
+              <input type="email" name="email" class="form-control" placeholder="Email Address" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required>
             </div>
             <div class="col-md-6 mb-3">
-              <input type="tel" class="form-control" placeholder="Phone Number" required>
+              <input type="tel" name="phone" class="form-control" placeholder="Phone Number" value="<?= htmlspecialchars($_POST['phone'] ?? '') ?>" required>
             </div>
             <div class="col-md-6 mb-3">
-              <select class="form-control" required>
+              <select name="position" class="form-control" required>
                 <option value="">Select Position</option>
-                <option value="agent">Real Estate Agent</option>
-                <option value="manager">Project Manager</option>
-                <option value="marketing">Marketing Specialist</option>
-                <option value="other">Other</option>
+                <option value="agent" <?= ($_POST['position'] ?? '') === 'agent' ? 'selected' : '' ?>>Real Estate Agent</option>
+                <option value="manager" <?= ($_POST['position'] ?? '') === 'manager' ? 'selected' : '' ?>>Project Manager</option>
+                <option value="marketing" <?= ($_POST['position'] ?? '') === 'marketing' ? 'selected' : '' ?>>Marketing Specialist</option>
+                <option value="other" <?= ($_POST['position'] ?? '') === 'other' ? 'selected' : '' ?>>Other</option>
               </select>
             </div>
             <div class="col-12 mb-3">
-              <textarea class="form-control" rows="5" placeholder="Tell us about your experience and why you want to join our team" required></textarea>
+              <textarea name="message" class="form-control" rows="5" placeholder="Tell us about your experience and why you want to join our team" required><?= htmlspecialchars($_POST['message'] ?? '') ?></textarea>
             </div>
             <div class="col-12 mb-3">
               <input type="file" class="form-control" accept=".pdf,.doc,.docx" placeholder="Upload Resume">

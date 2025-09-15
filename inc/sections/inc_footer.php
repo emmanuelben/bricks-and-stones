@@ -9,7 +9,7 @@
                 <li><a href="tel://+2347066146373">+234-706-614-6373</a></li>
                 
                 <li>
-                  <a href="mailto:info@mydomain.com">info@bricksandtowers.com/</a>
+                  <a href="mailto:info@mydomain.com">info@bricksandtowers.com</a>
                 </li>
               </ul>
             </div>
