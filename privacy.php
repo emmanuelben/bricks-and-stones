@@ -27,8 +27,8 @@
   <div class="container">
     <div class="row">
       <div class="col-lg-8 mx-auto">
-        <div class="mb-5">
-          <h3 class="text-primary mb-3">Information We Collect</h3>
+        <div class="mb-3">
+          <h3 class="text-primary mb-2">Information We Collect</h3>
           <p>We collect information you provide directly to us, such as when you create an account, make inquiries about properties, or contact us for support.</p>
           <ul>
             <li>Personal identification information (Name, email, phone number)</li>
@@ -37,8 +37,8 @@
           </ul>
         </div>
 
-        <div class="mb-5">
-          <h3 class="text-primary mb-3">How We Use Your Information</h3>
+        <div class="mb-3">
+          <h3 class="text-primary mb-2">How We Use Your Information</h3>
           <p>Your information helps us provide better services:</p>
           <ul>
             <li>Process property inquiries and transactions</li>
@@ -48,8 +48,8 @@
           </ul>
         </div>
 
-        <div class="mb-5">
-          <h3 class="text-primary mb-3">Information Sharing</h3>
+        <div class="mb-3">
+          <h3 class="text-primary mb-2">Information Sharing</h3>
           <p>We do not sell, trade, or rent your personal information to third parties. We may share information only in these circumstances:</p>
           <ul>
             <li>With your explicit consent</li>
@@ -58,13 +58,13 @@
           </ul>
         </div>
 
-        <div class="mb-5">
-          <h3 class="text-primary mb-3">Data Security</h3>
+        <div class="mb-3">
+          <h3 class="text-primary mb-2">Data Security</h3>
           <p>We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.</p>
         </div>
 
-        <div class="mb-5">
-          <h3 class="text-primary mb-3">Your Rights</h3>
+        <div class="mb-3">
+          <h3 class="text-primary mb-2">Your Rights</h3>
           <p>You have the right to:</p>
           <ul>
             <li>Access your personal information</li>
@@ -74,8 +74,8 @@
           </ul>
         </div>
 
-        <div class="mb-5">
-          <h3 class="text-primary mb-3">Contact Us</h3>
+        <div class="mb-3">
+          <h3 class="text-primary mb-2">Contact Us</h3>
           <p>If you have questions about this Privacy Policy, please contact us through our official channels.</p>
         </div>
 

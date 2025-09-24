@@ -27,38 +27,38 @@
   <div class="container">
     <div class="row">
       <div class="col-lg-8 mx-auto">
-        <div class="mb-5">
-          <h3 class="text-primary mb-3">1. Acceptance of Terms</h3>
-          <p>By accessing and using Bricks and Stones services, you accept and agree to be bound by the terms and provision of this agreement.</p>
+        <div class="mb-3">
+          <h3 class="text-primary mb-2">1. Acceptance of Terms</h3>
+          <p>By accessing and using Bricks and Tower services, you accept and agree to be bound by the terms and provision of this agreement.</p>
         </div>
 
-        <div class="mb-5">
-          <h3 class="text-primary mb-3">2. Property Transactions</h3>
+        <div class="mb-3">
+          <h3 class="text-primary mb-2">2. Property Transactions</h3>
           <p>All property transactions are subject to verification and approval. Prices are subject to change without notice. A deposit may be required to secure property reservations.</p>
         </div>
 
-        <div class="mb-5">
-          <h3 class="text-primary mb-3">3. Payment Terms</h3>
+        <div class="mb-3">
+          <h3 class="text-primary mb-2">3. Payment Terms</h3>
           <p>Payment schedules and methods will be clearly outlined in individual property agreements. Late payments may incur additional charges as specified in the purchase agreement.</p>
         </div>
 
-        <div class="mb-5">
-          <h3 class="text-primary mb-3">4. Property Information</h3>
+        <div class="mb-3">
+          <h3 class="text-primary mb-2">4. Property Information</h3>
           <p>While we strive for accuracy, property information is subject to errors and omissions. Buyers are encouraged to conduct independent verification of all property details.</p>
         </div>
 
-        <div class="mb-5">
-          <h3 class="text-primary mb-3">5. Limitation of Liability</h3>
-          <p>Bricks and Stones shall not be liable for any indirect, incidental, special, or consequential damages arising from the use of our services or properties.</p>
+        <div class="mb-3">
+          <h3 class="text-primary mb-2">5. Limitation of Liability</h3>
+          <p>Bricks and Tower shall not be liable for any indirect, incidental, special, or consequential damages arising from the use of our services or properties.</p>
         </div>
 
-        <div class="mb-5">
-          <h3 class="text-primary mb-3">6. Governing Law</h3>
+        <div class="mb-3">
+          <h3 class="text-primary mb-2">6. Governing Law</h3>
           <p>These terms shall be governed by and construed in accordance with the laws of the Federal Republic of Nigeria.</p>
         </div>
 
-        <div class="mb-5">
-          <h3 class="text-primary mb-3">7. Contact Information</h3>
+        <div class="mb-3">
+          <h3 class="text-primary mb-2">7. Contact Information</h3>
           <p>For questions regarding these terms, please contact us through our official channels provided on the contact page.</p>
         </div>
 

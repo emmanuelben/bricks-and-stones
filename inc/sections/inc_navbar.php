@@ -1,13 +1,6 @@
 <?php
 require_once 'cms/includes/db.php';
-
-// Function to get settings from DB
-function get_setting($pdo, $key, $default = '') {
-    $stmt = $pdo->prepare("SELECT value FROM settings WHERE `key` = ?");
-    $stmt->execute([$key]);
-    $value = $stmt->fetchColumn();
-    return $value !== false ? $value : $default;
-}
+require_once 'cms/includes/settings_helper.php';
 
 // Get logo and site name from settings
 $siteLogo = get_setting($pdo, 'site_logo', '');
@@ -27,7 +20,7 @@ $logoPath = $siteLogo ? '/property/cms/uploads/settings/' . $siteLogo : '';
         <!-- Dynamic Logo -->
         <a href="index.php" class="logo m-0 float-start">
           <?php if ($siteLogo): ?>
-            <img src="<?= htmlspecialchars($logoPath) ?>" alt="Logo"   style="height: 200px; max-width: 400px; filter: contrast(1.5) saturate(1.3) brightness(1.1);">
+            <img src="<?= htmlspecialchars($logoPath) ?>" alt="Logo" style="height: 200px; max-width: 400px; filter: contrast(1.5) saturate(1.3) brightness(1.1) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));">
           <?php else: ?>
             <?= htmlspecialchars($siteName) ?>
           <?php endif; ?>

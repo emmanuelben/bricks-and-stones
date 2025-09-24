@@ -9,11 +9,18 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 $userRole = $_SESSION['user_role'] ?? 'admin';
 $userName = $_SESSION['user_name'] ?? 'Admin';
 
+// Get site logo from settings if not already loaded
+if (!isset($siteLogo)) {
+    require_once __DIR__ . '/settings_helper.php';
+    require_once __DIR__ . '/db.php';
+    $siteLogo = get_setting($pdo, 'site_logo', '');
+}
+
 // Logo path handling with multiple fallbacks
 $logoPath = '';
 if (!empty($siteLogo)) {
-    $logoRelativePath = '/property/cms/uploads/settings/' . ltrim($siteLogo, '/');
-    $logoAbsolutePath = $_SERVER['DOCUMENT_ROOT'] . $logoRelativePath;
+    $logoRelativePath = 'uploads/settings/' . ltrim($siteLogo, '/');
+    $logoAbsolutePath = __DIR__ . '/../' . $logoRelativePath;
     
     // Verify file exists and is readable
     if (@is_readable($logoAbsolutePath)) {
@@ -37,7 +44,10 @@ $fallbackColor = $fallbackColors[ord($userInitial) % count($fallbackColors)];
                 <img src="<?= htmlspecialchars($logoPath) ?>" 
                      alt="Company Logo" 
                      class="w-full h-full object-cover"
-                     onerror="this.replaceWith(getInitialsFallback('<?= $userInitial ?>', '<?= $fallbackColor ?>'))">
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="w-full h-full flex items-center justify-center text-white font-bold" style="display:none;">
+                    <?= $userInitial ?>
+                </div>
             <?php else: ?>
                 <div class="w-full h-full flex items-center justify-center text-white font-bold">
                     <?= $userInitial ?>

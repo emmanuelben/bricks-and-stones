@@ -133,13 +133,13 @@
     <div class="row section-counter">
       <div class="col-6 col-sm-6 col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
         <div class="counter-wrap mb-5 mb-lg-0">
-          <span class="number"><span class="countup text-primary">98</span>%</span>
+          <span class="number"><span class="countup text-primary">100</span>%</span>
           <span class="caption text-black-50">Client Satisfaction</span>
         </div>
       </div>
       <div class="col-6 col-sm-6 col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
         <div class="counter-wrap mb-5 mb-lg-0">
-          <span class="number"><span class="countup text-primary">15</span>+</span>
+          <span class="number"><span class="countup text-primary">7</span>+</span>
           <span class="caption text-black-50">Years Experience</span>
         </div>
       </div>

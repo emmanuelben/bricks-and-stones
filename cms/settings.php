@@ -5,12 +5,7 @@ require_once 'auth.php';
 $currentPage = 'settings.php';
 $pageTitle = "Site Settings";
 
-function get_setting($pdo, $key, $default = '') {
-    $stmt = $pdo->prepare("SELECT value FROM settings WHERE `key` = ?");
-    $stmt->execute([$key]);
-    $value = $stmt->fetchColumn();
-    return $value !== false ? $value : $default;
-}
+require_once 'includes/settings_helper.php';
 
 $siteName = get_setting($pdo, 'site_name', 'My CMS');
 $adminEmail = get_setting($pdo, 'admin_email', 'admin@example.com');
@@ -150,6 +145,7 @@ $agentPhone = get_setting($pdo, 'agent_phone', '+2348012345678'); // NEW
                     <input type="file" id="site_logo" name="site_logo" accept="image/*"
                            onchange="previewLogo(this)"
                            class="block w-full text-sm text-gray-700 dark:text-gray-200 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:bg-blue-600 file:text-white hover:file:bg-blue-700">
+                    <p class="text-sm text-gray-600 dark:text-gray-400">This logo will appear on the CMS login page, sidebar, and main website.</p>
                     <img id="logoPreview"
                          src="<?= $logo ? 'uploads/settings/' . htmlspecialchars($logo) : '' ?>"
                          alt="Site Logo"

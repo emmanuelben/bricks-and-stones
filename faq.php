@@ -50,7 +50,7 @@
             </h2>
             <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
               <div class="accordion-body">
-                We accept bank transfers, certified checks, and offer flexible payment plans. Cash payments are accepted for smaller transactions with proper documentation.
+                We accept bank transfers, certified checks, and offer flexible payment plans. 
               </div>
             </div>
           </div>
@@ -76,7 +76,24 @@
             </h2>
             <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
               <div class="accordion-body">
-                We primarily operate in major Nigerian cities including Lagos, Abuja, Port Harcourt, and other emerging urban centers with high growth potential.
+                We primarily operate in major Nigerian cities including Lagos, Abuja, Port Harcourt, and other emerging urban centers with high growth potential, and we treat client requests for properties in:
+                <div class="mt-3">
+                  <span class="d-inline-flex align-items-center me-3 mb-2">
+                    <img src="https://flagcdn.com/w20/gh.png" alt="Ghana" class="me-1" style="width: 20px;"> Ghana
+                  </span>
+                  <span class="d-inline-flex align-items-center me-3 mb-2">
+                    <img src="https://flagcdn.com/w20/ae.png" alt="UAE" class="me-1" style="width: 20px;"> U.A.E
+                  </span>
+                  <span class="d-inline-flex align-items-center me-3 mb-2">
+                    <img src="https://flagcdn.com/w20/gb.png" alt="UK" class="me-1" style="width: 20px;"> U.K
+                  </span>
+                  <span class="d-inline-flex align-items-center me-3 mb-2">
+                    <img src="https://flagcdn.com/w20/us.png" alt="USA" class="me-1" style="width: 20px;"> U.S.A
+                  </span>
+                  <span class="d-inline-flex align-items-center me-3 mb-2">
+                    <img src="https://flagcdn.com/w20/za.png" alt="South Africa" class="me-1" style="width: 20px;"> South Africa
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -110,6 +127,14 @@
         </div>
 
         <div class="mt-5 text-center">
+          <div class="mb-4">
+            <?php
+            $siteLogo = get_setting($pdo, 'site_logo', '');
+            $logoPath = $siteLogo ? '/property/cms/uploads/settings/' . $siteLogo : '';
+            if ($siteLogo): ?>
+              <img src="<?= htmlspecialchars($logoPath) ?>" alt="Logo" style="height: 80px; max-width: 300px;">
+            <?php endif; ?>
+          </div>
           <h4 class="text-primary mb-3">Still have questions?</h4>
           <p>Contact our support team for personalized assistance.</p>
           <a href="contact.php" class="btn btn-primary">Contact Us</a>

@@ -1,8 +1,14 @@
+<?php
+require_once 'cms/includes/db.php';
+require_once 'cms/includes/settings_helper.php';
+$siteLogo = get_setting($pdo, 'site_logo', '');
+$faviconPath = $siteLogo ? 'cms/uploads/settings/' . $siteLogo : 'favicon.png';
+?>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" content="Untree.co" />
-    <link rel="shortcut icon" href="favicon.png" />
+    <link rel="shortcut icon" href="<?= htmlspecialchars($faviconPath) ?>" />
 
     <meta name="description" content="" />
     <meta name="keywords" content="bootstrap, bootstrap5" />
@@ -23,6 +29,6 @@
     <link rel="stylesheet" href="css/brand-colors.css" />
 
     <title>
-      Bricks and Tower Realty
+      <?= htmlspecialchars(get_setting($pdo, 'site_name', 'Bricks and Tower Realty')) ?>
     </title>
   </head>

@@ -4,6 +4,12 @@ require_once 'includes/db.php';
 
 $error = '';
 
+// Get site logo from settings
+require_once 'includes/settings_helper.php';
+
+$siteLogo = get_setting($pdo, 'site_logo', '');
+$siteName = get_setting($pdo, 'site_name', 'CMS Login');
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
     $password = trim($_POST['password'] ?? '');
@@ -34,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
-    <title>Login</title>
+    <title>Bricks and Tower Admin</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -48,8 +54,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <div class="w-full max-w-sm p-6 bg-gray-800 rounded-lg shadow-md">
     <!-- Logo -->
     <div class="mb-6 text-center">
-        <img src="assets/logo.jpg" alt="Logo" class="w-24 mx-auto mb-2">
+        <?php if ($siteLogo): ?>
+            <img src="uploads/settings/<?= htmlspecialchars($siteLogo) ?>" alt="<?= htmlspecialchars($siteName) ?>" class="w-32 h-32 mx-auto mb-2 object-contain rounded-lg" style="filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));">
+        <?php else: ?>
+            <div class="w-32 h-32 mx-auto mb-2 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg">
+                <span class="text-white text-3xl font-bold"><?= strtoupper(substr($siteName, 0, 1)) ?></span>
+            </div>
+        <?php endif; ?>
         <h2 class="text-xl font-semibold">Welcome Back</h2>
+        <p class="text-gray-400 text-sm"><?= htmlspecialchars($siteName) ?></p>
     </div>
 
     <!-- Error message -->

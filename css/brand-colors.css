@@ -84,6 +84,9 @@
 
 #desktop-navbar .site-navigation .site-menu a {
   color: #000080 !important;
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
 }
 
 #desktop-navbar .site-navigation .site-menu a:hover,
@@ -112,5 +115,26 @@
 }
 /* Navbar menu text shadow for better visibility */
 #desktop-navbar .site-menu a {
-  text-shadow: 0 0 4px rgba(255, 255, 255, 0.8), 1px 1px 3px rgba(255, 255, 255, 0.6) !important;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 1), 0 0 20px rgba(255, 255, 255, 0.9), 0 0 25px rgba(255, 255, 255, 0.8), 3px 3px 8px rgba(255, 255, 255, 0.8) !important;
+}
+/* Limit hero section height */
+.hero {
+  max-height: 500px !important;
+  overflow: hidden !important;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    max-height: 400px !important;
+  }
+}
+/* Reduce section padding for terms page */
+.section {
+  padding: 2rem 0 !important;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 1.5rem 0 !important;
+  }
 }

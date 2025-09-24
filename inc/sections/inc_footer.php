@@ -6,7 +6,7 @@
               <h3>Contact</h3>
               <address>260b, Ikorodu Crescent, Ikoyi, Lagos.</address>
               <ul class="list-unstyled links">
-                <li><a href="tel://+2347066146373">+234-706-614-6373</a></li>
+                <li><a href="tel://+2347066146373">+234-702-636-6271</a></li>
                 
                 <li>
                   <a href="mailto:info@mydomain.com">info@bricksandtowers.com</a>
@@ -22,7 +22,7 @@
               <ul class="list-unstyled float-start links">
                 <li><a href="about.php">About us</a></li>
                 <li><a href="our-services.php">Services</a></li>
-                <li><a href="why-join-us.php">Why Join Us</a></li>
+                <li><a href="why-join-us.php">Why Choose Us</a></li>
                 <li><a href="mission.php">Mission</a></li>
                 <li><a href="terms.php">Terms</a></li>
                 <li><a href="privacy.php">Privacy</a></li>
@@ -33,7 +33,7 @@
                 <li><a href="careers.php">Careers</a></li>
                 <li><a href="buy-property.php">Properties</a></li>
                 <li><a href="faq.php">FAQ</a></li>
-                <li><a href="contact.php">Contact</a></li>
+                
               </ul>
             </div>
             <!-- /.widget -->
@@ -60,7 +60,7 @@
                   <a href="https://www.linkedin.com/in/bricks-and-towers-realty-467840364?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"><span class="icon-linkedin"></span></a>
                 </li>
                 <li>
-                  <a href="https://www.tiktok.com/@bricksandtowers?_t=ZS-8zikhdGWcZV&_r=1"><span class="icon-tiktok" style="color: rgba(128, 128, 128, 0.6);">🎵</span></a>
+                  <a href="https://www.tiktok.com/@bricksandtowers?_t=ZS-8zikhdGWcZV&_r=1"><span class="icon-tiktok" style="color: rgba(128, 128, 128, 0.6); font-family: serif; font-weight: bold; font-style: italic;">𝒯</span></a>
                 </li>
                
                 
