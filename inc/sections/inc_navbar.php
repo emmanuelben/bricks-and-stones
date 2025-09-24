@@ -6,13 +6,21 @@ require_once 'cms/includes/settings_helper.php';
 $siteLogo = get_setting($pdo, 'site_logo', '');
 $siteName = get_setting($pdo, 'site_name', 'Property');
 
-// Absolute path for logo if available
-$logoPath = $siteLogo ? '/property/cms/uploads/settings/' . $siteLogo : '';
+// Path for logo on live hosting
+$logoPath = $siteLogo ? 'cms/uploads/settings/' . $siteLogo : '';
 ?>
 
 
 
-<nav class="site-nav" id="desktop-navbar">
+<nav class="site-nav" id="desktop-navbar" style="margin-top: -20px;">
+<style>
+@media (max-width: 768px) {
+  .site-nav {
+    margin-top: -30px !important;
+    padding-top: 10px;
+  }
+}
+</style>
   <div class="container">
     <div class="">
       <div class="site-navigation">

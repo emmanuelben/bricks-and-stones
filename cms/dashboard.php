@@ -49,13 +49,26 @@ $statusCounts = $pdo->query("SELECT status, COUNT(*) as count FROM properties GR
 $typeCounts = $pdo->query("SELECT type, COUNT(*) as count FROM properties GROUP BY type")->fetchAll(PDO::FETCH_KEY_PAIR);
 ?>
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Dashboard</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="shortcut icon" href="<?= $siteLogo ? 'uploads/settings/' . htmlspecialchars($siteLogo) : '../favicon.png' ?>" />
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Initialize theme immediately to prevent flash
+        const isDarkMode = localStorage.getItem('theme') !== 'light';
+        if (isDarkMode) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
     <style>
         @media (max-width: 768px) {
             .mobile-vertical { flex-direction: column; }
@@ -268,13 +281,33 @@ $typeCounts = $pdo->query("SELECT type, COUNT(*) as count FROM properties GROUP 
 
     function toggleDark() {
         document.documentElement.classList.toggle('dark');
-        localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        const isDark = document.documentElement.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        
+        console.log('Theme toggled to:', isDark ? 'dark' : 'light');
+        console.log('HTML classes:', document.documentElement.className);
+        
+        // Update button text and icon
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+        if (themeIcon && themeText) {
+            themeIcon.textContent = isDark ? '☀️' : '🌙';
+            themeText.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+        }
     }
 
-    // Initialize theme
-    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
-    }
+    // Theme already initialized in head
+    
+    // Update button text on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        const isDarkMode = document.documentElement.classList.contains('dark');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+        if (themeIcon && themeText) {
+            themeIcon.textContent = isDarkMode ? '☀️' : '🌙';
+            themeText.textContent = isDarkMode ? 'Light Mode' : 'Dark Mode';
+        }
+    });
 
     // Initialize charts
     const statusData = <?= json_encode($statusCounts) ?>;

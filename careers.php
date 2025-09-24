@@ -10,14 +10,48 @@ if ($_POST) {
     $phone = $_POST['phone'] ?? '';
     $position = $_POST['position'] ?? '';
     $message = $_POST['message'] ?? '';
+    $cvFile = '';
+    
+    // Handle file upload
+    if (isset($_FILES['cv']) && $_FILES['cv']['error'] === UPLOAD_ERR_OK) {
+        $uploadDir = 'cms/uploads/cvs/';
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0755, true);
+        }
+        
+        $fileExtension = strtolower(pathinfo($_FILES['cv']['name'], PATHINFO_EXTENSION));
+        $allowedExtensions = ['pdf', 'doc', 'docx'];
+        
+        if (in_array($fileExtension, $allowedExtensions)) {
+            $cvFile = 'cv_' . time() . '_' . uniqid() . '.' . $fileExtension;
+            $uploadPath = $uploadDir . $cvFile;
+            
+            if (move_uploaded_file($_FILES['cv']['tmp_name'], $uploadPath)) {
+                // File uploaded successfully
+            } else {
+                $cvFile = '';
+            }
+        }
+    }
     
     if ($name && $email && $phone && $position && $message) {
         try {
-            $stmt = $pdo->prepare("INSERT INTO job_applications (name, email, phone, position, message, created_at) VALUES (?, ?, ?, ?, ?, NOW())");
-            $stmt->execute([$name, $email, $phone, $position, $message]);
+            // First try with cv_file column
+            $stmt = $pdo->prepare("INSERT INTO job_applications (name, email, phone, position, message, cv_file, created_at) VALUES (?, ?, ?, ?, ?, ?, NOW())");
+            $stmt->execute([$name, $email, $phone, $position, $message, $cvFile]);
             $success = true;
         } catch (Exception $e) {
-            $error = 'Error submitting application. Please try again.';
+            // If cv_file column doesn't exist, try without it
+            try {
+                $stmt = $pdo->prepare("INSERT INTO job_applications (name, email, phone, position, message, created_at) VALUES (?, ?, ?, ?, ?, NOW())");
+                $stmt->execute([$name, $email, $phone, $position, $message]);
+                $success = true;
+                if ($cvFile) {
+                    $error = 'Application submitted but CV upload failed. Please email your CV separately.';
+                }
+            } catch (Exception $e2) {
+                $error = 'Database error: ' . $e2->getMessage();
+            }
         }
     } else {
         $error = 'Please fill in all required fields.';
@@ -154,7 +188,7 @@ if ($_POST) {
         </div>
         <?php endif; ?>
         
-        <form method="POST" class="form-contact-agent" data-aos="fade-up" data-aos-delay="200">
+        <form method="POST" enctype="multipart/form-data" class="form-contact-agent" data-aos="fade-up" data-aos-delay="200">
           <div class="row">
             <div class="col-md-6 mb-3">
               <input type="text" name="name" class="form-control" placeholder="Full Name" value="<?= htmlspecialchars($_POST['name'] ?? '') ?>" required>
@@ -175,10 +209,32 @@ if ($_POST) {
               </select>
             </div>
             <div class="col-12 mb-3">
+              <label class="form-label">Upload CV (PDF, DOC, DOCX)</label>
+              <input type="file" name="cv" class="form-control" accept=".pdf,.doc,.docx">
+            </div>
+            <div class="col-12 mb-3">
+              <textarea name="message" class="form-control" rows="5" placeholder="Tell us about yourself and why you're interested in this position..." required><?= htmlspecialchars($_POST['message'] ?? '') ?></textarea>
+            </div>
+            <div class="col-12">
+              <input type="submit" value="Submit Application" class="btn btn-primary">
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<?php include('inc/sections/inc_footer.php') ?>
+
+</body>
+</html>t>
+            </div>
+            <div class="col-12 mb-3">
               <textarea name="message" class="form-control" rows="5" placeholder="Tell us about your experience and why you want to join our team" required><?= htmlspecialchars($_POST['message'] ?? '') ?></textarea>
             </div>
             <div class="col-12 mb-3">
-              <input type="file" class="form-control" accept=".pdf,.doc,.docx" placeholder="Upload Resume">
+              <input type="file" name="cv" class="form-control" accept=".pdf,.doc,.docx" placeholder="Upload Resume">
               <small class="text-muted">Upload your resume (PDF, DOC, DOCX)</small>
             </div>
             <div class="col-12">

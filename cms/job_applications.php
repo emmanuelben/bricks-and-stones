@@ -17,12 +17,36 @@ $stmt = $pdo->query("SELECT * FROM job_applications ORDER BY created_at DESC");
 $applications = $stmt->fetchAll();
 ?>
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Job Applications</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <script>
+        const isDarkMode = localStorage.getItem('theme') !== 'light';
+        if (isDarkMode) {
+            document.documentElement.classList.add('dark');
+        }
+        
+        function toggleDark() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            
+            const themeIcon = document.getElementById('themeIcon');
+            const themeText = document.getElementById('themeText');
+            if (themeIcon && themeText) {
+                themeIcon.textContent = isDark ? '☀️' : '🌙';
+                themeText.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+            }
+        }
+    </script>
 </head>
 <body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
 
@@ -67,6 +91,7 @@ $applications = $stmt->fetchAll();
                             <th class="p-3 text-left">Name</th>
                             <th class="p-3 text-left">Position</th>
                             <th class="p-3 text-left">Contact</th>
+                            <th class="p-3 text-left">CV</th>
                             <th class="p-3 text-left">Date</th>
                             <th class="p-3 text-left">Actions</th>
                         </tr>
@@ -81,6 +106,15 @@ $applications = $stmt->fetchAll();
                             <td class="p-3">
                                 <div><?= htmlspecialchars($app['email']) ?></div>
                                 <div class="text-gray-500 text-xs"><?= htmlspecialchars($app['phone']) ?></div>
+                            </td>
+                            <td class="p-3">
+                                <?php if (!empty($app['cv_file'])): ?>
+                                    <a href="uploads/cvs/<?= htmlspecialchars($app['cv_file']) ?>" target="_blank" class="text-blue-600 hover:underline text-xs">
+                                        📄 View CV
+                                    </a>
+                                <?php else: ?>
+                                    <span class="text-gray-400 text-xs">No CV</span>
+                                <?php endif; ?>
                             </td>
                             <td class="p-3"><?= date('M j, Y', strtotime($app['created_at'])) ?></td>
                             <td class="p-3">
@@ -115,6 +149,16 @@ $applications = $stmt->fetchAll();
                     </div>
                     <div class="text-sm text-gray-600 dark:text-gray-300 mb-1">
                         <span class="font-medium">Phone:</span> <?= htmlspecialchars($app['phone']) ?>
+                    </div>
+                    <div class="text-sm text-gray-600 dark:text-gray-300 mb-1">
+                        <span class="font-medium">CV:</span> 
+                        <?php if (!empty($app['cv_file'])): ?>
+                            <a href="uploads/cvs/<?= htmlspecialchars($app['cv_file']) ?>" target="_blank" class="text-blue-600 hover:underline">
+                                📄 View CV
+                            </a>
+                        <?php else: ?>
+                            <span class="text-gray-400">No CV uploaded</span>
+                        <?php endif; ?>
                     </div>
                     <div class="text-sm text-gray-500 dark:text-gray-400 mb-2">
                         Applied: <?= date('M j, Y', strtotime($app['created_at'])) ?>
@@ -170,12 +214,15 @@ function viewApplication(id) {
     const applications = <?= json_encode($applications) ?>;
     const app = applications.find(a => a.id == id);
     
+    const cvLink = app.cv_file ? `<a href="uploads/cvs/${app.cv_file}" target="_blank" class="text-blue-600 hover:underline">📄 View CV</a>` : '<span class="text-gray-400">No CV uploaded</span>';
+    
     document.getElementById('applicationContent').innerHTML = `
         <div class="space-y-4">
             <div><strong>Name:</strong> ${app.name}</div>
             <div><strong>Email:</strong> ${app.email}</div>
             <div><strong>Phone:</strong> ${app.phone}</div>
             <div><strong>Position:</strong> ${app.position}</div>
+            <div><strong>CV:</strong> ${cvLink}</div>
             <div><strong>Applied:</strong> ${new Date(app.created_at).toLocaleDateString()}</div>
             <div><strong>Message:</strong><br><div class="mt-2 p-3 bg-gray-100 dark:bg-gray-700 rounded">${app.message}</div></div>
         </div>

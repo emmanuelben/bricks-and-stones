@@ -135,13 +135,46 @@ $fallbackColor = $fallbackColors[ord($userInitial) % count($fallbackColors)];
         </a>
         
         <button onclick="toggleDark()"
-                class="flex items-center w-full px-3 py-2 bg-gray-300 dark:bg-gray-700 text-black dark:text-white rounded-lg hover:bg-gray-400 dark:hover:bg-gray-600 transition-colors duration-200">
-            <span class="mr-2">🌙</span> Toggle Dark Mode
+                class="flex items-center justify-center w-full px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-200 text-center">
+            <span class="mr-2" id="themeIcon">🌙</span><span id="themeText">Light Mode</span>
         </button>
     </div>
 </div>
 
 <script>
+// Global dark mode toggle function
+function toggleDark() {
+    document.documentElement.classList.toggle('dark');
+    const isDark = document.documentElement.classList.contains('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    
+    // Update button text and icon
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+    if (themeIcon && themeText) {
+        themeIcon.textContent = isDark ? '☀️' : '🌙';
+        themeText.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+    }
+}
+
+// Initialize theme - check localStorage first
+const isDarkMode = localStorage.getItem('theme') !== 'light';
+if (isDarkMode) {
+    document.documentElement.classList.add('dark');
+} else {
+    document.documentElement.classList.remove('dark');
+}
+
+// Update button text on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+    if (themeIcon && themeText) {
+        themeIcon.textContent = isDarkMode ? '☀️' : '🌙';
+        themeText.textContent = isDarkMode ? 'Light Mode' : 'Dark Mode';
+    }
+});
+
 // Fallback function for logo errors
 function getInitialsFallback(initial, colorClass) {
     const fallback = document.createElement('div');

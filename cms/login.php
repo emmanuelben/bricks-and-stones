@@ -37,25 +37,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Bricks and Tower Admin</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" href="<?= $siteLogo ? 'uploads/settings/' . htmlspecialchars($siteLogo) : '../favicon.png' ?>" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        if (localStorage.getItem('theme') === 'dark' || !localStorage.getItem('theme')) {
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <script>
+        // Initialize theme immediately to prevent flash
+        const isDarkMode = localStorage.getItem('theme') !== 'light';
+        if (isDarkMode) {
             document.documentElement.classList.add('dark');
         }
     </script>
 </head>
 <body class="bg-gray-900 dark:bg-gray-900 text-white flex items-center justify-center min-h-screen">
 
-<div class="w-full max-w-sm p-6 bg-gray-800 rounded-lg shadow-md">
+<div class="w-full max-w-sm p-6 bg-gradient-to-br from-blue-900 via-gray-800 to-gray-900 rounded-xl shadow-2xl border border-gray-700">
     <!-- Logo -->
     <div class="mb-6 text-center">
         <?php if ($siteLogo): ?>
-            <img src="uploads/settings/<?= htmlspecialchars($siteLogo) ?>" alt="<?= htmlspecialchars($siteName) ?>" class="w-32 h-32 mx-auto mb-2 object-contain rounded-lg" style="filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));">
+            <img src="uploads/settings/<?= htmlspecialchars($siteLogo) ?>" alt="<?= htmlspecialchars($siteName) ?>" class="w-32 h-32 mx-auto mb-2 object-contain rounded-lg" style="filter: drop-shadow(0 12px 24px rgba(255, 255, 255, 1));">
         <?php else: ?>
             <div class="w-32 h-32 mx-auto mb-2 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg">
                 <span class="text-white text-3xl font-bold"><?= strtoupper(substr($siteName, 0, 1)) ?></span>

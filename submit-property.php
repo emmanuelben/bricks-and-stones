@@ -86,7 +86,7 @@ try {
     }
 
     // Send email notification to admin
-    $adminEmail = 'admin@example.com'; // Change to your admin email
+    $adminEmail = 'info@bricksandtowers.com/'; // Change to your admin email
     $subject = 'New Property Submission - Pending Approval';
 
     $message = "
@@ -98,13 +98,13 @@ try {
            <strong>Email:</strong> " . htmlspecialchars($email) . "<br>
            <strong>Phone:</strong> " . htmlspecialchars($phone) . "</p>
         <p><strong>City:</strong> " . htmlspecialchars($city) . " — <strong>State:</strong> " . htmlspecialchars($state) . "</p>
-        <p><a href='http://yourdomain.com/cms/view_external_property.php?id={$propertyId}'>Click here to review</a></p>
+        <p><a href='https://bricksandtowers.com/cms/view_external_property.php?id={$propertyId}'>Click here to review</a></p>
     </body>
     </html>";
 
     $headers  = "MIME-Version: 1.0" . "\r\n";
     $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
-    $headers .= "From: noreply@yourdomain.com\r\n";
+    $headers .= "From: noreply@bricksandtowers.com\r\n";
 
     mail($adminEmail, $subject, $message, $headers);
 
