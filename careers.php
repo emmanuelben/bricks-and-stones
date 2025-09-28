@@ -228,26 +228,6 @@ if ($_POST) {
 <?php include('inc/sections/inc_footer.php') ?>
 
 </body>
-</html>t>
-            </div>
-            <div class="col-12 mb-3">
-              <textarea name="message" class="form-control" rows="5" placeholder="Tell us about your experience and why you want to join our team" required><?= htmlspecialchars($_POST['message'] ?? '') ?></textarea>
-            </div>
-            <div class="col-12 mb-3">
-              <input type="file" name="cv" class="form-control" accept=".pdf,.doc,.docx" placeholder="Upload Resume">
-              <small class="text-muted">Upload your resume (PDF, DOC, DOCX)</small>
-            </div>
-            <div class="col-12">
-              <button type="submit" class="btn btn-primary">Submit Application</button>
-            </div>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-</div>
-
-<?php include('inc/sections/inc_footer.php') ?>
 
 <div id="overlayer"></div>
 <div class="loader">
